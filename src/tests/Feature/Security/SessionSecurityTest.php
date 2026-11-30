@@ -67,16 +67,6 @@ it('adds defensive security headers to responses', function () {
         ->toContain('geolocation=()');
 });
 
-it('hides the demo quick-fill credentials when demo accounts are disabled', function () {
-    config(['app.demo_accounts' => false]);
-
-    $this->get('/login')
-        ->assertOk()
-        ->assertDontSee('Quick-fill accounts')
-        ->assertDontSee('organizer@hoopflow.ph')
-        ->assertDontSee('quick-login-organizer', false);
-});
-
 it('keeps CSRF protection in the web middleware group', function () {
     expect(app('router')->getMiddlewareGroups()['web'])
         ->toContain(PreventRequestForgery::class);

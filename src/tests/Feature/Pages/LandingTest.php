@@ -87,6 +87,19 @@ it('renders the eligibility spotlight, wire, closing CTA, and footer', function 
         ->assertSee('data-demo-target="standings"', false);
 });
 
+it('links to the quality policy and renders it', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee(route('quality-policy'), false);
+
+    $this->get('/quality-policy')
+        ->assertOk()
+        ->assertSeeText('HoopFlow Quality Policy')
+        ->assertSeeText('The record has to be right.')
+        ->assertSeeText('One record, one truth.')
+        ->assertSee('data-testid="quality-policy"', false);
+});
+
 it('exposes the landing anchors, theme toggle, and read-only tab semantics', function () {
     $this->get('/')
         ->assertOk()

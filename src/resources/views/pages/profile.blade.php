@@ -44,6 +44,8 @@
 
     $activeSessions = $activeSessions ?? collect();
     $otherSessions = $activeSessions->where('current', false);
+    $currentSession = $activeSessions->firstWhere('current', true);
+    $canRevokeOthers = (bool) ($currentSession['authority'] ?? false);
 @endphp
 
 <header class="hf-page-head hf-mb-3">
@@ -106,7 +108,7 @@
     <section id="sessions" class="hf-card" data-testid="profile-sessions">
         <span class="hf-kpi-label">Security</span>
         <h2 class="hf-section-title hf-mt-1">Active sessions</h2>
-        <p class="hf-small hf-muted">Devices currently signed in to your account. Sign out anything you do not recognize.</p>
+        <p class="hf-small hf-muted">Devices currently signed in to your account. The session signed in the longest can sign out the others.</p>
 
         @if ($activeSessions->isEmpty())
             <p class="hf-small hf-muted hf-mb-0">No active session records yet.</p>
@@ -118,21 +120,34 @@
                             <strong>{{ $session['device'] }}</strong>
                             <span class="hf-small hf-muted">{{ $session['ip'] }} · {{ $session['last_active'] }}</span>
                         </div>
-                        @if ($session['current'])
-                            <span class="hf-chip hf-chip--primary">This device</span>
+                        @if ($session['current'] || $session['authority'])
+                            <span class="hf-session-badges">
+                                @if ($session['current'])
+                                    <span class="hf-chip hf-chip--primary">This device</span>
+                                @endif
+                                @if ($session['authority'])
+                                    <span class="hf-chip hf-chip--slate">Signed in longest</span>
+                                @endif
+                            </span>
                         @endif
                     </li>
                 @endforeach
             </ul>
 
             @if ($otherSessions->isNotEmpty())
-                <form method="POST" action="{{ route('profile.sessions.destroyOthers') }}" class="hf-mt-3">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="hf-btn hf-btn--sm" data-testid="profile-revoke-sessions">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out other sessions
-                    </button>
-                </form>
+                @if ($canRevokeOthers)
+                    <form method="POST" action="{{ route('profile.sessions.destroyOthers') }}" class="hf-mt-3">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="hf-btn hf-btn--sm" data-testid="profile-revoke-sessions">
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out other sessions
+                        </button>
+                    </form>
+                @else
+                    <p class="hf-small hf-muted hf-mt-3 hf-mb-0">
+                        Only the session signed in the longest can sign out other sessions.
+                    </p>
+                @endif
             @endif
         @endif
     </section>

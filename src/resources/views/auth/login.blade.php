@@ -138,39 +138,6 @@
                 </button>
             </form>
 
-            @if (config('app.demo_accounts'))
-                <p class="hf-demo-title hf-mt-3">Quick-fill accounts</p>
-                <div class="hf-quick-accounts">
-                    <button
-                        type="button"
-                        x-on:click="email = 'organizer@hoopflow.ph'; password = 'password'"
-                        data-testid="quick-login-organizer"
-                    >
-                        <i class="bi bi-kanban" aria-hidden="true"></i>
-                        <strong>Organizer</strong>
-                        <span>Tournament ops</span>
-                    </button>
-                    <button
-                        type="button"
-                        x-on:click="email = 'coach.marcus@hoopflow.ph'; password = 'password'"
-                        data-testid="quick-login-coach"
-                    >
-                        <i class="bi bi-people" aria-hidden="true"></i>
-                        <strong>Coach</strong>
-                        <span>San Antonio Vipers</span>
-                    </button>
-                    <button
-                        type="button"
-                        x-on:click="email = 'fan.juan@hoopflow.ph'; password = 'password'"
-                        data-testid="quick-login-fan"
-                    >
-                        <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
-                        <strong>Fan</strong>
-                        <span>Public view</span>
-                    </button>
-                </div>
-            @endif
-
             <p class="hf-auth-switch">
                 No account? <a href="{{ route('register') }}">Create one</a>.
             </p>

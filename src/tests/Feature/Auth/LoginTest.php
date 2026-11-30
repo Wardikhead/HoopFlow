@@ -11,9 +11,7 @@ beforeEach(function () {
 it('login page loads', function () {
     $this->get('/login')
         ->assertOk()
-        ->assertSee('Quick-fill accounts')
         ->assertSee('login-password-toggle', false)
-        ->assertSee('quick-login-organizer', false)
         ->assertSee(route('register'), false);
 });
 

@@ -41,10 +41,10 @@
             </a>
 
             <nav class="hf-lp-nav" aria-label="Landing">
-                <a href="#features">Features</a>
-                <a href="#flow">Matchday</a>
-                <a href="#roles">Roles</a>
-                <a href="#eligibility">Eligibility</a>
+                <a href="{{ route('home') }}#features">Features</a>
+                <a href="{{ route('home') }}#flow">Matchday</a>
+                <a href="{{ route('home') }}#roles">Roles</a>
+                <a href="{{ route('home') }}#eligibility">Eligibility</a>
             </nav>
 
             <div class="hf-lp-header__actions">
@@ -65,10 +65,10 @@
 
         <div class="hf-lp-mobile" id="landing-menu" hidden>
             <nav class="hf-lp-mobile__nav" aria-label="Mobile landing">
-                <a href="#features">Features</a>
-                <a href="#flow">Matchday</a>
-                <a href="#roles">Roles</a>
-                <a href="#eligibility">Eligibility</a>
+                <a href="{{ route('home') }}#features">Features</a>
+                <a href="{{ route('home') }}#flow">Matchday</a>
+                <a href="{{ route('home') }}#roles">Roles</a>
+                <a href="{{ route('home') }}#eligibility">Eligibility</a>
             </nav>
             <div class="hf-lp-mobile__actions">
                 @auth
@@ -98,13 +98,14 @@
             <div class="hf-lp-footer__columns">
                 <div class="hf-lp-footer__col">
                     <strong>Product</strong>
-                    <a href="#features">Features</a>
-                    <a href="#features" data-demo-target="bracket">Bracket</a>
-                    <a href="#features" data-demo-target="calendar">Calendar</a>
-                    <a href="#features" data-demo-target="standings">Standings</a>
-                    <a href="#compare">Compare</a>
-                    <a href="#teams">Teams</a>
-                    <a href="#faq">FAQ</a>
+                    <a href="{{ route('home') }}#features">Features</a>
+                    <a href="{{ route('home') }}#features" data-demo-target="bracket">Bracket</a>
+                    <a href="{{ route('home') }}#features" data-demo-target="calendar">Calendar</a>
+                    <a href="{{ route('home') }}#features" data-demo-target="standings">Standings</a>
+                    <a href="{{ route('home') }}#compare">Compare</a>
+                    <a href="{{ route('home') }}#teams">Teams</a>
+                    <a href="{{ route('home') }}#faq">FAQ</a>
+                    <a href="{{ route('quality-policy') }}">Quality policy</a>
                 </div>
                 <div class="hf-lp-footer__col">
                     <strong>Account</strong>
@@ -119,9 +120,9 @@
                 </div>
                 <div class="hf-lp-footer__col">
                     <strong>Matchday</strong>
-                    <a href="#flow">How it flows</a>
-                    <a href="#roles">Roles</a>
-                    <a href="#eligibility">Eligibility</a>
+                    <a href="{{ route('home') }}#flow">How it flows</a>
+                    <a href="{{ route('home') }}#roles">Roles</a>
+                    <a href="{{ route('home') }}#eligibility">Eligibility</a>
                 </div>
             </div>
         </div>

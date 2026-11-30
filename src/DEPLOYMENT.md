@@ -40,7 +40,6 @@ read/write split, so point both hosts at the same Supabase instance.
    | `QUEUE_CONNECTION` | `sync` |
    | `CACHE_STORE` | `database` |
    | `SESSION_DRIVER` | `database` |
-   | `DEMO_ACCOUNTS` | `true` |
 
 4. (Optional) Set `GEMINI_API_KEY` if you want AI announcement drafting.
 

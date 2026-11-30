@@ -48,6 +48,8 @@ Route::post('/reset-password', [PasswordResetController::class, 'reset'])
 
 Route::get('/', LandingController::class)->name('home');
 
+Route::view('/quality-policy', 'pages.quality-policy')->name('quality-policy');
+
 Route::get('/live/{tournament:slug}', LiveScoreboardController::class)->name('live.show');
 
 Route::middleware('auth')->group(function () {

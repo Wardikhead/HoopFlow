@@ -117,40 +117,6 @@
   font-size: 14px;
 }
 
-.hf-quick-accounts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 14px 0;
-}
-
-.hf-quick-accounts button {
-  display: grid;
-  gap: 2px;
-  min-height: 54px;
-  padding: 8px 10px;
-  border: 1px solid var(--hf-border);
-  border-radius: 10px;
-  background: var(--hf-surface-2);
-  color: var(--hf-ink);
-  cursor: pointer;
-  text-align: left;
-}
-
-.hf-quick-accounts button:hover {
-  border-color: var(--hf-primary);
-}
-
-.hf-quick-accounts strong {
-  font-size: 12px;
-  text-transform: capitalize;
-}
-
-.hf-quick-accounts span {
-  color: var(--hf-muted);
-  font-size: 10px;
-}
-
 /* Hero and stat blocks */
 .hf-hero {
   position: relative;
@@ -313,6 +279,13 @@
   display: grid;
   gap: 2px;
   min-width: 0;
+}
+
+.hf-session-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
 }
 
 @media (max-width: 575.98px) {

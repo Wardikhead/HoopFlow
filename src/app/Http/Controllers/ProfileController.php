@@ -51,6 +51,12 @@ class ProfileController extends Controller
      */
     public function destroyOtherSessions(Request $request, SessionRegistry $sessions): RedirectResponse
     {
+        abort_unless(
+            $sessions->isAuthority($request->user(), $request),
+            403,
+            'Only the session signed in the longest can sign out other sessions.',
+        );
+
         $count = $sessions->revokeOthers($request->user(), $request);
 
         return redirect()

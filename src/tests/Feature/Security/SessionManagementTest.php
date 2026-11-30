@@ -25,6 +25,7 @@ function hfSessionRow(int $userId, string $id, array $overrides = []): array
         'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
         'payload' => '',
         'last_activity' => now()->subMinutes(4)->timestamp,
+        'created_at' => now()->subMinutes(4),
     ], $overrides);
 }
 
@@ -58,18 +59,42 @@ it('marks the current session in the registry', function () {
         ->and($sessions->firstWhere('current', true)['device'])->toBe('Chrome on Windows');
 });
 
-it('revokes other sessions while keeping the current one and other users', function () {
+it('makes the oldest active session the authority', function () {
     $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
-    $coach = User::where('email', 'coach.marcus@hoopflow.ph')->firstOrFail();
 
     DB::table('sessions')->insert([
-        hfSessionRow($organizer->id, 'session-phone', ['user_agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1']),
-        hfSessionRow($organizer->id, 'session-tablet'),
+        hfSessionRow($organizer->id, 'session-new', ['created_at' => now()->subHour()]),
+        hfSessionRow($organizer->id, 'session-old', ['created_at' => now()->subHours(3)]),
+    ]);
+
+    $registry = app(SessionRegistry::class);
+
+    expect($registry->authoritySessionId($organizer))->toBe('session-old');
+
+    DB::table('sessions')->where('id', 'session-old')->delete();
+
+    expect($registry->authoritySessionId($organizer))->toBe('session-new');
+});
+
+it('revokes other sessions when the current session is the oldest', function () {
+    $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+    $coach = User::where('email', 'coach.marcus@hoopflow.ph')->firstOrFail();
+    $currentId = str_repeat('a', 40);
+
+    DB::table('sessions')->insert([
+        hfSessionRow($organizer->id, $currentId, ['created_at' => now()->subHours(3)]),
+        hfSessionRow($organizer->id, 'session-phone', [
+            'user_agent' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+            'created_at' => now()->subHours(2),
+        ]),
+        hfSessionRow($organizer->id, 'session-tablet', ['created_at' => now()->subHour()]),
         hfSessionRow($coach->id, 'session-coach'),
     ]);
 
-    $this->actingAs($organizer)
-        ->delete('/profile/sessions')
+    $this->actingAs($organizer);
+    $this->withCookie(config('session.cookie'), $currentId);
+
+    $this->delete('/profile/sessions')
         ->assertRedirect(route('profile'));
 
     $this->assertDatabaseMissing('sessions', ['id' => 'session-phone']);
@@ -79,17 +104,76 @@ it('revokes other sessions while keeping the current one and other users', funct
     expect(session('status'))->toContain('Signed out');
 });
 
+it('rejects signing out other sessions from a newer session', function () {
+    $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+    $currentId = str_repeat('b', 40);
+
+    DB::table('sessions')->insert([
+        hfSessionRow($organizer->id, 'session-old', ['created_at' => now()->subHours(3)]),
+        hfSessionRow($organizer->id, $currentId, ['created_at' => now()->subHour()]),
+    ]);
+
+    $this->actingAs($organizer);
+    $this->withCookie(config('session.cookie'), $currentId);
+
+    $this->delete('/profile/sessions')->assertForbidden();
+
+    $this->assertDatabaseHas('sessions', ['id' => 'session-old']);
+});
+
 it('requires authentication before revoking sessions', function () {
     $this->delete('/profile/sessions')->assertRedirect(route('login'));
 });
 
-it('includes a CSRF-protected form for revoking sessions', function () {
+it('shows the sign-out control only to the oldest session', function () {
     $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+    $currentId = str_repeat('c', 40);
 
-    DB::table('sessions')->insert(hfSessionRow($organizer->id, 'session-phone'));
+    DB::table('sessions')->insert([
+        hfSessionRow($organizer->id, $currentId, ['created_at' => now()->subHours(3)]),
+        hfSessionRow($organizer->id, 'session-phone', ['created_at' => now()->subHour()]),
+    ]);
 
-    $this->actingAs($organizer)
-        ->get('/profile')
+    $this->actingAs($organizer);
+    $this->withCookie(config('session.cookie'), $currentId);
+
+    $this->get('/profile')
+        ->assertOk()
+        ->assertSee('Signed in longest')
+        ->assertSee('profile-revoke-sessions', false);
+});
+
+it('hides the sign-out control from newer sessions', function () {
+    $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+    $currentId = str_repeat('d', 40);
+
+    DB::table('sessions')->insert([
+        hfSessionRow($organizer->id, 'session-old', ['created_at' => now()->subHours(3)]),
+        hfSessionRow($organizer->id, $currentId, ['created_at' => now()->subHour()]),
+    ]);
+
+    $this->actingAs($organizer);
+    $this->withCookie(config('session.cookie'), $currentId);
+
+    $this->get('/profile')
+        ->assertOk()
+        ->assertDontSee('profile-revoke-sessions', false)
+        ->assertSee('Only the session signed in the longest can sign out other sessions.');
+});
+
+it('includes a CSRF-protected form for the oldest session', function () {
+    $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+    $currentId = str_repeat('e', 40);
+
+    DB::table('sessions')->insert([
+        hfSessionRow($organizer->id, $currentId, ['created_at' => now()->subHours(3)]),
+        hfSessionRow($organizer->id, 'session-phone', ['created_at' => now()->subHour()]),
+    ]);
+
+    $this->actingAs($organizer);
+    $this->withCookie(config('session.cookie'), $currentId);
+
+    $this->get('/profile')
         ->assertOk()
         ->assertSee('name="_token"', false)
         ->assertSee('name="_method" value="DELETE"', false);
