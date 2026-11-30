@@ -61,11 +61,15 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('profile')
-            ->with('status', match ($count) {
-                0 => 'No other sessions were signed in.',
-                1 => 'Signed out 1 other session.',
-                default => "Signed out {$count} other sessions.",
-            });
+            ->with('announcement_toast', [
+                'title' => $count === 0 ? 'No other sessions' : 'Sessions signed out',
+                'message' => match ($count) {
+                    0 => 'No other sessions were signed in.',
+                    1 => 'Signed out 1 other session.',
+                    default => "Signed out {$count} other sessions.",
+                },
+                'tone' => $count === 0 ? 'warning' : 'success',
+            ]);
     }
 
     /**

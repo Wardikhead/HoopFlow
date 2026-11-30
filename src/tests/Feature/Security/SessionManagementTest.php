@@ -101,7 +101,17 @@ it('revokes other sessions when the current session is the oldest', function () 
     $this->assertDatabaseMissing('sessions', ['id' => 'session-tablet']);
     $this->assertDatabaseHas('sessions', ['id' => 'session-coach']);
 
-    expect(session('status'))->toContain('Signed out');
+    expect(session('announcement_toast'))
+        ->toMatchArray([
+            'title' => 'Sessions signed out',
+            'message' => 'Signed out 2 other sessions.',
+            'tone' => 'success',
+        ]);
+
+    $this->get('/profile')
+        ->assertOk()
+        ->assertSee('data-flash-toast', false)
+        ->assertSee('Signed out 2 other sessions.', false);
 });
 
 it('rejects signing out other sessions from a newer session', function () {
