@@ -29,6 +29,18 @@ it('valid login redirects to dashboard', function () {
     ])->assertRedirect(route('dashboard'));
 });
 
+it('welcomes the user with a toast after signing in', function () {
+    $this->post('/login', [
+        'email' => 'organizer@hoopflow.ph',
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard'))
+        ->assertSessionHas('announcement_toast.title', 'Welcome back, Jeward')
+        ->assertSessionHas('announcement_toast.message', 'Your matchday desk is ready.')
+        ->assertSessionHas('announcement_toast.tone', 'success');
+
+    $this->get('/dashboard')->assertSee('Welcome back, Jeward', false);
+});
+
 it('invalid credentials show error', function () {
     $this->post('/login', [
         'email' => 'organizer@hoopflow.ph',

@@ -47,6 +47,19 @@ it('registers a coach with an organization and signs them in', function () {
     ]);
 });
 
+it('welcomes the user with a toast after registering', function () {
+    $this->post('/register', [
+        'name' => 'Juan Dela Cruz',
+        'email' => 'juan@example.com',
+        'password' => 'secret123',
+        'role' => 'coach',
+        'organization' => '',
+    ])->assertRedirect(route('dashboard'))
+        ->assertSessionHas('announcement_toast.title', 'Welcome to HoopFlow, Juan')
+        ->assertSessionHas('announcement_toast.message', 'Your coach corner is ready.')
+        ->assertSessionHas('announcement_toast.tone', 'success');
+});
+
 it('registers a fan without an organization', function () {
     $response = $this->post('/register', [
         'name' => 'Maria Santos',

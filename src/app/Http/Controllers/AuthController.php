@@ -76,7 +76,12 @@ class AuthController extends Controller
             $request->session()->regenerate();
             $this->recordSessionSecurity($request);
 
-            return redirect()->intended(route('dashboard'));
+            /** @var User $user */
+            $user = $request->user();
+
+            return redirect()
+                ->intended(route('dashboard'))
+                ->with('announcement_toast', $this->welcomeToast($user, 'Welcome back, '.$user->first_name));
         }
 
         RateLimiter::hit($throttleKey, $decaySeconds);
@@ -148,7 +153,9 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $this->recordSessionSecurity($request);
 
-        return redirect()->route('dashboard');
+        return redirect()
+            ->route('dashboard')
+            ->with('announcement_toast', $this->welcomeToast($user, 'Welcome to HoopFlow, '.$user->first_name));
     }
 
     /**
@@ -165,6 +172,28 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    /**
+     * Build the welcome toast payload.
+     *
+     * @param  User  $user  The signed-in user.
+     * @param  string  $title  The greeting title.
+     * @return array{title: string, message: string, tone: string} The toast payload.
+     */
+    private function welcomeToast(User $user, string $title): array
+    {
+        $desk = match (true) {
+            $user->hasRole('organizer') => 'matchday desk',
+            $user->hasRole('coach') => 'coach corner',
+            default => 'courtside pass',
+        };
+
+        return [
+            'title' => $title,
+            'message' => "Your {$desk} is ready.",
+            'tone' => 'success',
+        ];
     }
 
     /**
