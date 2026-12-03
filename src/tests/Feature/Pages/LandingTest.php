@@ -2,6 +2,7 @@
 
 /** Tests for Landing test. */
 
+use App\Models\Tournament;
 use App\Models\User;
 
 it('renders the public landing page with its hero', function () {
@@ -13,7 +14,25 @@ it('renders the public landing page with its hero', function () {
         ->assertSee('data-testid="landing-hero"', false)
         ->assertSee('data-theme-toggle', false)
         ->assertSee(route('login'), false)
-        ->assertSee(route('register'), false);
+        ->assertSee(route('register'), false)
+        ->assertDontSeeText('Watch live');
+});
+
+it('links to the live scoreboard when an active tournament exists', function () {
+    $tournament = Tournament::factory()->create(['status' => 'active']);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSeeText('Watch live')
+        ->assertSee(route('live.show', $tournament->slug), false);
+});
+
+it('does not link the live scoreboard to a draft tournament', function () {
+    Tournament::factory()->create(['status' => 'draft']);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSeeText('Watch live');
 });
 
 it('shows a dashboard link instead of auth calls to action when signed in', function () {

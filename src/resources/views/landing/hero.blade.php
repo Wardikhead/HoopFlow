@@ -47,6 +47,13 @@
                         <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                     </a>
                 @endauth
+                @if (! empty($liveTournament))
+                    <a class="hf-btn hf-btn--ghost hf-lp-btn-lg" href="{{ route('live.show', ['tournament' => $liveTournament->slug]) }}" data-magnetic>
+                        <span class="hf-lp-live__dot" aria-hidden="true"></span>
+                        Watch live
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                @endif
                 <a class="hf-btn hf-btn--ghost hf-lp-btn-lg" href="#features" data-magnetic>
                     See how it runs
                     <i class="bi bi-arrow-down" aria-hidden="true"></i>

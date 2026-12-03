@@ -14,6 +14,7 @@
         'live' => $showcase->liveGame(),
         'next' => $showcase->nextGame(),
         'teams' => $teams,
+        'liveTournament' => $liveTournament,
     ])
 
     @include('landing.lab', [

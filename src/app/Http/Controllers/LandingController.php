@@ -4,6 +4,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tournament;
 use App\Support\LandingShowcase;
 use Illuminate\Contracts\View\View;
 
@@ -17,6 +18,15 @@ final class LandingController extends Controller
      */
     public function __invoke(LandingShowcase $showcase): View
     {
-        return view('pages.home', ['showcase' => $showcase]);
+        $liveTournament = Tournament::query()
+            ->whereNull('archived_at')
+            ->where('status', 'active')
+            ->orderBy('id')
+            ->first();
+
+        return view('pages.home', [
+            'showcase' => $showcase,
+            'liveTournament' => $liveTournament,
+        ]);
     }
 }
