@@ -2,6 +2,7 @@
 
 /** Tests for Dashboard test. */
 
+use App\Models\MatchModel;
 use App\Models\Registration;
 use App\Models\Team;
 use App\Models\Tournament;
@@ -90,6 +91,47 @@ it('organizer dashboard kpis total every tournament', function () {
         'expected' => 42500,
         'uncollected' => 9000,
         'pendingCount' => 6,
+    ]);
+});
+
+it('counts bracket progress without series games, cancelled games, or byes', function () {
+    $summerCup = Tournament::where('slug', 'hoopflow-summer-cup')->firstOrFail();
+    $bracket = $summerCup->divisions()->firstOrFail()->brackets()->firstOrFail();
+    $anchor = $bracket->matches()
+        ->whereNull('series_id')
+        ->where('status', 'final')
+        ->whereNotNull('away_team_id')
+        ->firstOrFail();
+
+    MatchModel::factory()->create([
+        'bracket_id' => $bracket->id,
+        'tournament_id' => $summerCup->id,
+        'round_number' => $anchor->round_number,
+        'match_number' => $anchor->match_number,
+        'home_team_id' => $anchor->home_team_id,
+        'away_team_id' => $anchor->away_team_id,
+        'home_score' => 75,
+        'away_score' => 70,
+        'winner_team_id' => $anchor->home_team_id,
+        'status' => 'final',
+        'series_id' => $anchor->id,
+        'game_number' => 2,
+        'best_of' => 3,
+    ]);
+
+    MatchModel::factory()->create([
+        'bracket_id' => $bracket->id,
+        'tournament_id' => $summerCup->id,
+        'round_number' => 1,
+        'match_number' => 99,
+        'status' => 'cancelled',
+    ]);
+
+    expect(app(DashboardService::class)->organizerKpis($summerCup))->toMatchArray([
+        'matchesPlayed' => 9,
+        'matchesRemaining' => 5,
+        'totalMatches' => 14,
+        'progress' => 64,
     ]);
 });
 

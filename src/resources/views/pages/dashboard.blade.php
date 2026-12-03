@@ -49,7 +49,7 @@
         $approved = (int) ($kpis['approved'] ?? 0);
         $registered = (int) ($kpis['registered'] ?? 0);
         $matchesPlayed = (int) ($kpis['matchesPlayed'] ?? 0);
-        $matchesScheduled = (int) ($kpis['matchesScheduled'] ?? 0);
+        $matchesRemaining = (int) ($kpis['matchesRemaining'] ?? 0);
         $totalMatches = (int) ($kpis['totalMatches'] ?? 0);
         $progress = (int) ($kpis['progress'] ?? 0);
         $tournamentsCount = (int) ($kpis['tournaments'] ?? \App\Models\Tournament::count());
@@ -109,7 +109,7 @@
                 </a>
                 <a class="hf-card hf-card--flat hf-card--link" href="{{ $scoreHref }}" data-testid="dashboard-action-score">
                     <span class="hf-chip hf-chip--primary">Score</span>
-                    <h3 class="hf-section-title hf-mt-2">{{ $matchesScheduled }} games left</h3>
+                    <h3 class="hf-section-title hf-mt-2">{{ $matchesRemaining }} games left</h3>
                     <p class="hf-muted hf-small hf-mb-0">Open the quarterfinal console and advance the winner.</p>
                     <span class="hf-card__arrow" aria-hidden="true"><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                 </a>

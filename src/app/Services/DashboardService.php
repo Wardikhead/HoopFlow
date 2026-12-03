@@ -56,9 +56,15 @@ class DashboardService
             fn (Registration $registration): bool => $registration->payment?->status !== 'verified'
         )->count();
 
-        $matches = MatchModel::where('tournament_id', $tournament->id)->get();
+        // Series games and cancelled games are not bracket games; byes are not played.
+        $matches = MatchModel::query()
+            ->where('tournament_id', $tournament->id)
+            ->whereNull('series_id')
+            ->where('status', '!=', 'cancelled')
+            ->get()
+            ->reject(fn (MatchModel $match): bool => $match->isByeGame());
+
         $matchesPlayed = $matches->whereIn('status', ['final', 'forfeit'])->count();
-        $matchesScheduled = $matches->where('status', 'scheduled')->count();
         $totalMatches = $matches->count();
 
         return [
@@ -71,7 +77,7 @@ class DashboardService
             'approved' => $approved,
             'registered' => $registered,
             'matchesPlayed' => $matchesPlayed,
-            'matchesScheduled' => $matchesScheduled,
+            'matchesRemaining' => $totalMatches - $matchesPlayed,
             'totalMatches' => $totalMatches,
             'progress' => $totalMatches > 0 ? (int) round(($matchesPlayed / $totalMatches) * 100) : 0,
         ];
