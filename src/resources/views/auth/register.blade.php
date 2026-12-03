@@ -202,8 +202,10 @@
                         >
                         <span>
                             I have read and agree to the
-                            <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
-                            <span class="visually-hidden">(opens in a new tab)</span>
+                            <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                            and
+                            <a href="{{ route('terms') }}" target="_blank" rel="noopener noreferrer">Terms of Service</a>.
+                            <span class="visually-hidden">(links open in a new tab)</span>
                         </span>
                     </label>
                     @error('privacy')

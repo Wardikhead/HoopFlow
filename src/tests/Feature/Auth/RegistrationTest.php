@@ -19,7 +19,8 @@ it('registration page loads', function () {
         ->assertSee('register-role', false)
         ->assertSee('register-organization', false)
         ->assertSee('register-privacy', false)
-        ->assertSee(route('privacy'), false);
+        ->assertSee(route('privacy'), false)
+        ->assertSee(route('terms'), false);
 });
 
 it('registers a coach with an organization and signs them in', function () {
@@ -94,7 +95,7 @@ it('requires acceptance of the privacy policy', function () {
         'password' => 'secret123',
         'role' => 'coach',
     ])->assertSessionHasErrors([
-        'privacy' => 'Accept the Privacy Policy to create an account.',
+        'privacy' => 'Accept the Privacy Policy and Terms of Service to create an account.',
     ]);
 
     expect(User::where('email', 'no-consent@example.com')->exists())->toBeFalse();

@@ -50,6 +50,7 @@ Route::get('/', LandingController::class)->name('home');
 
 Route::view('/quality-policy', 'pages.quality-policy')->name('quality-policy');
 Route::view('/privacy', 'pages.privacy-policy')->name('privacy');
+Route::view('/terms', 'pages.terms')->name('terms');
 
 Route::get('/live/{tournament:slug}', LiveScoreboardController::class)->name('live.show');
 

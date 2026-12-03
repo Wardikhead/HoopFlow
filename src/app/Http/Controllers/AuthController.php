@@ -120,7 +120,7 @@ class AuthController extends Controller
             'password.max' => 'Keep the password under 255 characters.',
             'role.in' => 'Choose a valid role.',
             'organization.max' => 'Keep the organization name under 120 characters.',
-            'privacy.accepted' => 'Accept the Privacy Policy to create an account.',
+            'privacy.accepted' => 'Accept the Privacy Policy and Terms of Service to create an account.',
         ]);
 
         $user = DB::transaction(function () use ($data): User {

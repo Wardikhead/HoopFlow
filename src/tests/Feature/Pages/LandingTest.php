@@ -113,6 +113,19 @@ it('links to the privacy policy and renders it', function () {
         ->assertSee('data-testid="privacy-policy"', false);
 });
 
+it('links to the terms of service and renders them', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee(route('terms'), false);
+
+    $this->get('/terms')
+        ->assertOk()
+        ->assertSeeText('HoopFlow Terms of Service')
+        ->assertSeeText('Same court. Clear rules.')
+        ->assertSeeText('jewardmahinay@gmail.com')
+        ->assertSee('data-testid="terms"', false);
+});
+
 it('exposes the landing anchors, theme toggle, and read-only tab semantics', function () {
     $this->get('/')
         ->assertOk()
