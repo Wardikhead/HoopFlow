@@ -57,6 +57,7 @@
                     'password' => 'registerPassword',
                     'role' => 'registerRole',
                     'organization' => 'registerOrganization',
+                    'privacy' => 'registerPrivacy',
                 ]" />
                 <x-required-note class="hf-mb-2" />
 
@@ -185,6 +186,29 @@
                             <div class="hf-field-error" id="registerOrganization-error">{{ $message }}</div>
                         @enderror
                     </div>
+                </div>
+
+                <div class="hf-field hf-field--full hf-mt-2">
+                    <label class="hf-check" for="registerPrivacy">
+                        <input
+                            type="checkbox"
+                            id="registerPrivacy"
+                            name="privacy"
+                            value="1"
+                            data-testid="register-privacy"
+                            required
+                            @checked(old('privacy'))
+                            @error('privacy') aria-invalid="true" aria-describedby="registerPrivacy-error" @enderror
+                        >
+                        <span>
+                            I have read and agree to the
+                            <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                            <span class="visually-hidden">(opens in a new tab)</span>
+                        </span>
+                    </label>
+                    @error('privacy')
+                        <div class="hf-field-error" id="registerPrivacy-error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button

@@ -17,7 +17,9 @@ it('registration page loads', function () {
         ->assertSee('Create account')
         ->assertSee('register-name', false)
         ->assertSee('register-role', false)
-        ->assertSee('register-organization', false);
+        ->assertSee('register-organization', false)
+        ->assertSee('register-privacy', false)
+        ->assertSee(route('privacy'), false);
 });
 
 it('registers a coach with an organization and signs them in', function () {
@@ -27,6 +29,7 @@ it('registers a coach with an organization and signs them in', function () {
         'password' => 'secret123',
         'role' => 'coach',
         'organization' => 'Barangay San Antonio Youth Club',
+        'privacy' => '1',
     ]);
 
     $response->assertRedirect(route('dashboard'));
@@ -54,6 +57,7 @@ it('welcomes the user with a toast after registering', function () {
         'password' => 'secret123',
         'role' => 'coach',
         'organization' => '',
+        'privacy' => '1',
     ])->assertRedirect(route('dashboard'))
         ->assertSessionHas('announcement_toast.title', 'Welcome to HoopFlow, Juan')
         ->assertSessionHas('announcement_toast.message', 'Your coach corner is ready.')
@@ -67,6 +71,7 @@ it('registers a fan without an organization', function () {
         'password' => 'secret123',
         'role' => 'fan',
         'organization' => '',
+        'privacy' => '1',
     ]);
 
     $response->assertRedirect(route('dashboard'));
@@ -82,6 +87,20 @@ it('registers a fan without an organization', function () {
     ]);
 });
 
+it('requires acceptance of the privacy policy', function () {
+    $this->post('/register', [
+        'name' => 'No Consent',
+        'email' => 'no-consent@example.com',
+        'password' => 'secret123',
+        'role' => 'coach',
+    ])->assertSessionHasErrors([
+        'privacy' => 'Accept the Privacy Policy to create an account.',
+    ]);
+
+    expect(User::where('email', 'no-consent@example.com')->exists())->toBeFalse();
+    $this->assertGuest();
+});
+
 it('rejects duplicate email addresses', function () {
     User::create([
         'first_name' => 'Existing',
@@ -95,6 +114,7 @@ it('rejects duplicate email addresses', function () {
         'email' => 'existing@example.com',
         'password' => 'secret123',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertSessionHasErrors('email');
 
     expect(User::where('email', 'existing@example.com')->count())->toBe(1);
@@ -102,7 +122,7 @@ it('rejects duplicate email addresses', function () {
 
 it('validates the registration fields', function () {
     $this->post('/register', [])
-        ->assertSessionHasErrors(['name', 'email', 'password', 'role']);
+        ->assertSessionHasErrors(['name', 'email', 'password', 'role', 'privacy']);
 
     $this->post('/register', [
         'name' => 'J',

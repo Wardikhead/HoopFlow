@@ -209,7 +209,7 @@ it('marks every required control on the sign-in and registration forms', functio
 
     $register = $this->get('/register')->getContent();
     expect(formRequiredIds($register))
-        ->toContain('registerName', 'registerEmail', 'registerPassword', 'registerRole')
+        ->toContain('registerName', 'registerEmail', 'registerPassword', 'registerRole', 'registerPrivacy')
         ->and($register)->toContain('Fields marked');
 });
 

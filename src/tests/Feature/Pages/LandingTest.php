@@ -100,6 +100,19 @@ it('links to the quality policy and renders it', function () {
         ->assertSee('data-testid="quality-policy"', false);
 });
 
+it('links to the privacy policy and renders it', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee(route('privacy'), false);
+
+    $this->get('/privacy')
+        ->assertOk()
+        ->assertSeeText('HoopFlow Privacy Policy')
+        ->assertSeeText('The game is public. The data is not.')
+        ->assertSeeText('jewardmahinay@gmail.com')
+        ->assertSee('data-testid="privacy-policy"', false);
+});
+
 it('exposes the landing anchors, theme toggle, and read-only tab semantics', function () {
     $this->get('/')
         ->assertOk()

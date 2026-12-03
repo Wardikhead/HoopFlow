@@ -118,6 +118,7 @@ it('stores registered passwords as one-way hashes', function () {
         'email' => 'hash-check@example.com',
         'password' => 'secret123',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertRedirect(route('dashboard'));
 
     $user = User::where('email', 'hash-check@example.com')->firstOrFail();

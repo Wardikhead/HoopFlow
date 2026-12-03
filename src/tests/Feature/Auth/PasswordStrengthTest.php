@@ -15,6 +15,7 @@ it('rejects passwords shorter than eight characters', function () {
         'email' => 'short@example.com',
         'password' => 'short',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertSessionHasErrors([
         'password' => 'Use at least 8 characters.',
     ]);
@@ -28,6 +29,7 @@ it('rejects a common password', function () {
         'email' => 'common@example.com',
         'password' => 'password',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertSessionHasErrors([
         'password' => 'That password is too common. Add a word only you would use.',
     ]);
@@ -39,6 +41,7 @@ it('rejects a common password with a numeric suffix', function () {
         'email' => 'common-suffix@example.com',
         'password' => 'qwerty123',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertSessionHasErrors('password');
 });
 
@@ -48,6 +51,7 @@ it('accepts the existing secret123 fixture', function () {
         'email' => 'secret-fixture@example.com',
         'password' => 'secret123',
         'role' => 'coach',
+        'privacy' => '1',
     ])->assertRedirect(route('dashboard'));
 
     $this->assertAuthenticated();

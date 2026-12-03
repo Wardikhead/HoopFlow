@@ -33,6 +33,7 @@ it('throttles registration attempts per ip', function () {
         'email' => 'rate-limited@example.com',
         'password' => 'short',
         'role' => 'coach',
+        'privacy' => '1',
     ];
 
     $this->post('/register', $payload)->assertSessionHasErrors('password');

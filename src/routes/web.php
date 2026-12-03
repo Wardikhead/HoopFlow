@@ -49,6 +49,7 @@ Route::post('/reset-password', [PasswordResetController::class, 'reset'])
 Route::get('/', LandingController::class)->name('home');
 
 Route::view('/quality-policy', 'pages.quality-policy')->name('quality-policy');
+Route::view('/privacy', 'pages.privacy-policy')->name('privacy');
 
 Route::get('/live/{tournament:slug}', LiveScoreboardController::class)->name('live.show');
 

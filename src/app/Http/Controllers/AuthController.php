@@ -108,6 +108,7 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'max:255', new NotCommonPassword],
             'role' => ['required', 'in:coach,fan'],
             'organization' => ['nullable', 'string', 'max:120'],
+            'privacy' => ['accepted'],
         ], [
             'name.required' => 'Enter your full name.',
             'name.min' => 'Enter your full name.',
@@ -119,6 +120,7 @@ class AuthController extends Controller
             'password.max' => 'Keep the password under 255 characters.',
             'role.in' => 'Choose a valid role.',
             'organization.max' => 'Keep the organization name under 120 characters.',
+            'privacy.accepted' => 'Accept the Privacy Policy to create an account.',
         ]);
 
         $user = DB::transaction(function () use ($data): User {

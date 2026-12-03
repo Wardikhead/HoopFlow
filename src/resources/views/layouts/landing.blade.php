@@ -106,6 +106,7 @@
                     <a href="{{ route('home') }}#teams">Teams</a>
                     <a href="{{ route('home') }}#faq">FAQ</a>
                     <a href="{{ route('quality-policy') }}">Quality policy</a>
+                    <a href="{{ route('privacy') }}">Privacy policy</a>
                 </div>
                 <div class="hf-lp-footer__col">
                     <strong>Account</strong>
