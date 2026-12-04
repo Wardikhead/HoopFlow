@@ -566,7 +566,7 @@ class GameStatsShow extends Component
             'previous1' => is_numeric($previous1) ? (int) $previous1 : null,
             'previous2' => is_numeric($previous2) ? (int) $previous2 : null,
             'reason' => isset($after['reason']) && is_string($after['reason']) ? $after['reason'] : 'Score correction',
-            'corrected_at' => $log->created_at,
+            'corrected_at' => $log->created_at?->copy()->setTimezone(config('hoopflow.timezone', 'Asia/Manila')),
         ];
     }
 

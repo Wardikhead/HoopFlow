@@ -130,8 +130,8 @@ it('recomputes the active quarter and final from stat edits', function () {
         ->set("stats.team1.{$playerId}.quarters.0.fgm", 2)
         ->set("stats.team1.{$playerId}.quarters.0.tpm", 1)
         ->set("stats.team1.{$playerId}.quarters.0.ftm", 1)
-        ->assertSet('quarters.team1.0', 6)
-        ->assertSet('finals.team1', 6);
+        ->assertSet('quarters.team1.0', 8)
+        ->assertSet('finals.team1', 8);
 });
 
 it('syncs the final when a quarter score changes', function () {
@@ -274,7 +274,7 @@ function gmFinalWithQuarters(): MatchModel
         'three_points_attempted' => 2,
         'free_throws_made' => 1,
         'free_throws_attempted' => 2,
-        'points' => 6,
+        'points' => 8,
     ]);
 
     return $match;
@@ -351,7 +351,7 @@ it('shows a mismatch warning in correction mode without blocking the save', func
         ->actingAs(gmUser('organizer@hoopflow.ph'))
         ->test(GameManage::class, ['match' => $match->id])
         ->assertSeeHtml('data-testid="ingame-mismatch-team1"')
-        ->assertSee('Player points 6 · Final 78 · 72 unassigned');
+        ->assertSee('Player points 8 · Final 78 · 70 unassigned');
 
     $component
         ->set('quarters.team1', [20, 20, 20, 20])

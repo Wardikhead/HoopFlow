@@ -1120,8 +1120,8 @@ class DemoSeeder extends Seeder
     {
         $freeThrowsMade = $points % 2;
         $remaining = $points - $freeThrowsMade;
-        $threePointersMade = $points >= 6 ? 2 : 0;
-        $fieldGoalsMade = intdiv($remaining - $threePointersMade, 2);
+        $threePointersMade = $remaining >= 6 ? 2 : 0;
+        $fieldGoalsMade = intdiv($remaining - $threePointersMade * 3, 2);
 
         return [
             'fgm' => $fieldGoalsMade,
@@ -1438,7 +1438,7 @@ class DemoSeeder extends Seeder
             'after_json' => $after,
             'ip' => null,
             'user_agent' => null,
-            'created_at' => Carbon::parse($createdAt),
+            'created_at' => Carbon::parse($createdAt, config('hoopflow.timezone', 'Asia/Manila'))->utc(),
         ]);
     }
 

@@ -26,6 +26,7 @@ use App\Models\Tournament;
 use App\Models\User;
 use App\Models\Venue;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -955,8 +956,9 @@ class PrototypeSeeder extends Seeder
         ];
         foreach ($entries as [$at, $actorProto, $action, $etype, $eid, $before, $after]) {
             $actor = $this->userMap[$actorProto] ?? $this->organizer;
+            $createdAt = Carbon::parse($at, config('hoopflow.timezone', 'Asia/Manila'))->utc();
             AuditLog::firstOrCreate(
-                ['actor_user_id' => $actor->id, 'action' => $action, 'entity_id' => $eid, 'created_at' => $at],
+                ['actor_user_id' => $actor->id, 'action' => $action, 'entity_id' => $eid, 'created_at' => $createdAt],
                 [
                     'id' => $this->nextAuditId(),
                     'organization_id' => $orgId,

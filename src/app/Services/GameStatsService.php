@@ -210,7 +210,7 @@ class GameStatsService
     public function pointsFor(array $fields): int
     {
         return ((int) ($fields['fgm'] ?? $fields['field_goals_made'] ?? 0)) * 2
-            + (int) ($fields['tpm'] ?? $fields['three_points_made'] ?? 0)
+            + ((int) ($fields['tpm'] ?? $fields['three_points_made'] ?? 0)) * 3
             + (int) ($fields['ftm'] ?? $fields['free_throws_made'] ?? 0);
     }
 
@@ -409,7 +409,7 @@ class GameStatsService
             $out[$short] = $this->intValue($value, 'Player stats must be whole numbers.');
         }
 
-        foreach ([['fgm', 'fga'], ['tpm', 'tpa'], ['ftm', 'fta'], ['tpm', 'fgm'], ['tpa', 'fga']] as [$made, $attempted]) {
+        foreach ([['fgm', 'fga'], ['tpm', 'tpa'], ['ftm', 'fta']] as [$made, $attempted]) {
             if ($out[$made] > $out[$attempted]) {
                 throw new \InvalidArgumentException('Made shots cannot exceed attempts.');
             }

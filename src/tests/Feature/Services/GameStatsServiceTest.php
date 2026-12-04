@@ -105,7 +105,7 @@ it('saves a draft, derives points and totals, and leaves the match scheduled', f
         ->where('player_id', gssPlayerId($match, 'team1'))
         ->firstOrFail();
 
-    expect((int) $stat->points)->toBe(6)
+    expect((int) $stat->points)->toBe(8)
         ->and((int) $stat->field_goals_made)->toBe(2)
         ->and((int) $stat->three_points_made)->toBe(1);
 
@@ -113,6 +113,28 @@ it('saves a draft, derives points and totals, and leaves the match scheduled', f
         ->toBe(($match->homeTeam->players()->count() + $match->awayTeam->players()->count()) * 4);
 
     expect(AuditLog::where('action', 'stats.save')->where('entity_id', $match->id)->exists())->toBeTrue();
+});
+
+it('counts a three-point make as three points without requiring a field goal', function () {
+    $match = gssMatch(8, 3);
+    $playerId = gssPlayerId($match, 'team1');
+
+    $payload = gssPayload($match, [
+        'stats' => [
+            'team1' => [
+                $playerId => ['quarters' => [
+                    ['fgm' => 0, 'fga' => 0, 'tpm' => 1, 'tpa' => 1, 'ftm' => 0, 'fta' => 0],
+                ]],
+            ],
+        ],
+    ]);
+
+    app(GameStatsService::class)->saveDraft($match, $payload);
+
+    $stat = PlayerStat::where('match_id', $match->id)->where('player_id', $playerId)->firstOrFail();
+
+    expect((int) $stat->points)->toBe(3)
+        ->and((int) $stat->three_points_made)->toBe(1);
 });
 
 it('sums quarter rows into player totals', function () {
@@ -134,7 +156,7 @@ it('sums quarter rows into player totals', function () {
 
     $stat = PlayerStat::where('match_id', $match->id)->where('player_id', $playerId)->firstOrFail();
 
-    expect((int) $stat->points)->toBe(8)
+    expect((int) $stat->points)->toBe(10)
         ->and((int) $stat->field_goals_made)->toBe(3)
         ->and((int) $stat->field_goals_attempted)->toBe(5)
         ->and((int) $stat->rebounds)->toBe(5)

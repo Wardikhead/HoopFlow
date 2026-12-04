@@ -85,7 +85,8 @@
             </div>
         @else
             @php
-                $groupedEntries = $entries->groupBy(fn ($log) => $log->created_at?->format('Y-m-d') ?? 'unknown');
+                $timezone = config('hoopflow.timezone', 'Asia/Manila');
+                $groupedEntries = $entries->groupBy(fn ($log) => $log->created_at?->copy()->setTimezone($timezone)->format('Y-m-d') ?? 'unknown');
             @endphp
 
             @foreach ($groupedEntries as $day => $logs)
@@ -102,7 +103,7 @@
                                 <div class="hf-timeline-meta">
                                     <span>
                                         <i class="bi bi-clock" aria-hidden="true"></i>
-                                        {{ $log->created_at?->format('M j, Y · g:i A') ?? 'TBD' }}
+                                        {{ $log->created_at?->copy()->setTimezone($timezone)->format('M j, Y · g:i A') ?? 'TBD' }}
                                     </span>
                                     <span>{{ $author?->name ?? 'System' }}</span>
                                     <span class="hf-chip hf-chip--slate">{{ ucfirst($this->actorRole($log)) }}</span>

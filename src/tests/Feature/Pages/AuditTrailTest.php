@@ -37,6 +37,18 @@ it('persists the explicit audit log id', function () {
     expect($log->fresh()?->id)->toBe($log->id);
 });
 
+it('renders audit timestamps in the league timezone', function () {
+    $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
+
+    $log = app(AuditLogger::class)->log('test.timezone', 'tournament', 1);
+    $log->forceFill(['created_at' => '2026-05-18 01:00:00'])->save();
+
+    $this->actingAs($organizer)
+        ->get('/audit')
+        ->assertOk()
+        ->assertSee('May 18, 2026 · 9:00 AM');
+});
+
 it('records an audit entry when a tournament is created', function () {
     $organizer = User::where('email', 'organizer@hoopflow.ph')->firstOrFail();
 
