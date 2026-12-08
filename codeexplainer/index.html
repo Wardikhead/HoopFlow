@@ -5,12 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Interactive walkthrough of the HoopFlow security enhancements, mapped to the real Laravel source." />
   <title>HoopFlow Security — Code Explainer</title>
+  <meta name="theme-color" content="#060c12" id="themeColor" />
+  <script>
+    /* Apply the saved or system theme before first paint to avoid a flash. */
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('hf-theme');
+        theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      } catch (e) { /* storage blocked: keep dark */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
+    <span class="read-progress" aria-hidden="true"><span id="readBar"></span></span>
+
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
@@ -29,7 +43,7 @@
 
     <div class="search-wrap">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <input id="search" type="search" placeholder="Search titles, code, explanations…  (press /)" autocomplete="off" aria-label="Search sections" />
+      <input id="search" type="search" placeholder="Search titles, code, terms…  (press /)" autocomplete="off" aria-label="Search sections and terms" />
       <span class="search-count" id="searchCount" aria-live="polite"></span>
     </div>
 
@@ -37,6 +51,11 @@
       <span class="progress-track"><span id="progressFill"></span></span>
       <span id="progressText">0 / 25</span>
     </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
+    </button>
   </header>
 
   <div class="scrim" id="scrim" hidden></div>
@@ -54,11 +73,19 @@
 
     <main id="main">
       <section class="hero" id="top">
+        <div class="hero-fx" aria-hidden="true">
+          <span class="hero-orb hero-orb-a"></span>
+          <span class="hero-orb hero-orb-b"></span>
+          <span class="hero-orb hero-orb-c"></span>
+          <span class="hero-grid"></span>
+        </div>
+
         <p class="eyebrow"><span class="dot"></span> HoopFlow &middot; Security Enhancement</p>
         <h1>Every security change, traced to the line that does the work.</h1>
         <p class="lead">
           The 21 figures from the Security Enhancement document, mapped to the real Laravel source.
-          Read the logic, poke the request pipeline, then tour the four product features behind the app.
+          Follow the seven-lesson path, look up any term you meet, poke the request pipeline, then
+          write the code yourself in the debug gym before you tour the four product features.
         </p>
 
         <div class="hero-stats">
@@ -66,12 +93,17 @@
           <div><strong id="statStops">11</strong><span>pipeline stops</span></div>
           <div><strong id="statFeatures">4</strong><span>feature tours</span></div>
           <div><strong id="statQuiz">10</strong><span>quiz questions</span></div>
+          <div><strong id="statGym">9</strong><span>code challenges</span></div>
+          <div><strong id="statLessons">7</strong><span>guided lessons</span></div>
+          <div><strong id="statTerms">51</strong><span>dictionary terms</span></div>
           <div><strong>6</strong><span>test files</span></div>
         </div>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pipeline-section">Trace the pipeline</a>
-          <a class="btn" href="#quiz-section">Take the quiz</a>
+          <a class="btn" href="#learn-section">Follow the 7 lessons</a>
+          <a class="btn" href="#gym-section">Open the debug gym</a>
+          <a class="btn btn-ghost" href="#glossary-section">Look up a term</a>
         </div>
 
         <div class="howto">
@@ -90,8 +122,34 @@
             <h2>Mark studied</h2>
             <p>Progress is saved in your browser. No account needed.</p>
           </div>
+          <div class="howto-card">
+            <span class="howto-num">04</span>
+            <h2>Write the code</h2>
+            <p>The debug gym grades your PHP against the real <code>src/</code>.</p>
+          </div>
+          <div class="howto-card">
+            <span class="howto-num">05</span>
+            <h2>Follow the path</h2>
+            <p>Seven short lessons build the whole model in order.</p>
+          </div>
+          <div class="howto-card">
+            <span class="howto-num">06</span>
+            <h2>Look it up</h2>
+            <p>The dictionary explains XSS, CSRF, and every other term in plain words.</p>
+          </div>
         </div>
       </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="ticker-set">
+            <span>XSS containment</span><i>✦</i><span>CSRF tokens</span><i>✦</i><span>Mass assignment</span><i>✦</i><span>Rate limiting</span><i>✦</i><span>Security headers</span><i>✦</i><span>Session fixation</span><i>✦</i><span>SQL injection</span><i>✦</i><span>Authorization</span><i>✦</i><span>Input validation</span><i>✦</i><span>Password hashing</span><i>✦</i>
+          </span>
+          <span class="ticker-set">
+            <span>XSS containment</span><i>✦</i><span>CSRF tokens</span><i>✦</i><span>Mass assignment</span><i>✦</i><span>Rate limiting</span><i>✦</i><span>Security headers</span><i>✦</i><span>Session fixation</span><i>✦</i><span>SQL injection</span><i>✦</i><span>Authorization</span><i>✦</i><span>Input validation</span><i>✦</i><span>Password hashing</span><i>✦</i>
+          </span>
+        </div>
+      </div>
 
       <section class="block" id="pipeline-section" data-spy>
         <div class="block-head">
@@ -129,6 +187,44 @@
         </div>
       </section>
 
+      <section class="block" id="learn-section" data-spy>
+        <div class="block-head">
+          <p class="eyebrow"><span class="dot"></span> Guided path</p>
+          <h2>Learn the whole thing, in seven lessons</h2>
+          <p class="block-lead">
+            The figures are a reference. This is the course: seven short lessons in the order a
+            request actually moves, each one ending in a quick check and a link to the exact code.
+            Read them in sequence once and the source stops looking like 21 separate fixes.
+          </p>
+        </div>
+
+        <div class="learn-hud">
+          <div class="learn-hud-cell">
+            <span>Lessons read</span>
+            <strong id="learnDone">0 / 7</strong>
+          </div>
+          <div class="learn-hud-cell learn-hud-next">
+            <span>Up next</span>
+            <strong id="learnNext">01 · A request is a queue of guards</strong>
+          </div>
+          <div class="learn-track" aria-hidden="true"><span id="learnBar"></span></div>
+          <a class="btn btn-sm btn-ghost" href="#lesson-request-queue">Start at 01</a>
+        </div>
+
+        <ol class="learn-map" id="learnMap" aria-label="Lesson map"></ol>
+
+        <div id="learn"></div>
+
+        <div class="cheat">
+          <div class="cheat-title">
+            <p class="kicker">One-screen summary</p>
+            <h3>If someone tries to do this, that is what stops it</h3>
+            <p>Keep this open while you read a bug report. Each row jumps to the figure that does the work.</p>
+          </div>
+          <div class="cheat-table" id="cheatSheet"></div>
+        </div>
+      </section>
+
       <section class="block" id="sections-block">
         <div class="block-head">
           <p class="eyebrow"><span class="dot"></span> The 21 changes</p>
@@ -149,6 +245,80 @@
           </p>
         </div>
         <div id="features"></div>
+      </section>
+
+      <section class="block" id="glossary-section" data-spy>
+        <div class="block-head">
+          <p class="eyebrow"><span class="dot"></span> Reference</p>
+          <h2>The dictionary</h2>
+          <p class="block-lead">
+            Every term the document uses, in words you can say out loud. Each entry gives you the
+            one-line answer, the plain-English explanation, and the place the same idea appears in
+            <code>src/</code>. Open an entry, or click a dotted word inside a figure to get the short
+            version without leaving the page.
+          </p>
+        </div>
+
+        <div class="gloss-hud">
+          <div class="gloss-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input id="glossSearch" type="search" placeholder="Filter terms — CSRF, cookie, hash, seed…" autocomplete="off" aria-label="Filter dictionary terms" />
+          </div>
+          <span class="gloss-count" id="glossCount" aria-live="polite">51 terms</span>
+          <button class="btn btn-sm btn-ghost" id="glossRandom" type="button">Surprise me</button>
+        </div>
+
+        <div class="gloss-filters" id="glossFilters" role="group" aria-label="Filter by category"></div>
+        <div class="gloss-grid" id="glossGrid"></div>
+        <p class="gloss-empty" id="glossEmpty" hidden>No term matches that word. Try “cookie”, “hash”, or clear the filter.</p>
+      </section>
+
+      <section class="block" id="gym-section" data-spy>
+        <div class="block-head">
+          <p class="eyebrow"><span class="dot"></span> Practice</p>
+          <h2>The debug gym</h2>
+          <p class="block-lead">
+            Nine small challenges, all cut from the real source. Read the symptom, write the code where it
+            belongs, and get a checklist back. Nothing here is a memory test: every check says what it is
+            looking for, hints arrive one at a time, and the reference answer is always free to open.
+          </p>
+        </div>
+
+        <div class="gym-hud">
+          <div class="gym-hud-cell">
+            <span>Solved</span>
+            <strong id="gymSolved">0 / 9</strong>
+          </div>
+          <div class="gym-hud-cell">
+            <span>XP</span>
+            <strong id="gymXp">0</strong>
+          </div>
+          <div class="gym-hud-cell">
+            <span>Level</span>
+            <strong id="gymLevel">Warm-up</strong>
+          </div>
+          <div class="gym-hud-track" aria-hidden="true"><span id="gymBar"></span></div>
+          <button class="btn btn-sm btn-ghost" id="gymReset" type="button">Reset progress</button>
+        </div>
+
+        <div class="gym-howto">
+          <div>
+            <span class="gym-howto-num">01</span>
+            <p><strong>Read the symptom.</strong> Each card opens with what a user would actually report, not with the fix.</p>
+          </div>
+          <div>
+            <span class="gym-howto-num">02</span>
+            <p><strong>Write the code.</strong> PHP goes in the box. <kbd>Tab</kbd> indents, <kbd>Ctrl</kbd> + <kbd>Enter</kbd> checks.</p>
+          </div>
+          <div>
+            <span class="gym-howto-num">03</span>
+            <p><strong>Read the checklist.</strong> A failed line is a nudge, not a score. A clean run without hints pays a bonus.</p>
+          </div>
+        </div>
+
+        <div id="gym"></div>
+
+        <div class="gym-done" id="gymDone" hidden></div>
       </section>
 
       <section class="block" id="quiz-section" data-spy>
@@ -180,6 +350,10 @@
     </main>
   </div>
 
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+  </button>
+
   <noscript>
     <p class="noscript">This explainer needs JavaScript to render the sections and the interactive parts.</p>
   </noscript>
@@ -188,7 +362,13 @@
   <script src="sections-features.js"></script>
   <script src="sections-naive.js"></script>
   <script src="sections-notes.js"></script>
+  <script src="sections-gym.js"></script>
+  <script src="sections-glossary.js"></script>
+  <script src="sections-learn.js"></script>
   <script src="data.js"></script>
+  <script src="teach.js"></script>
+  <script src="gym.js"></script>
   <script src="app.js"></script>
+  <script src="polish.js"></script>
 </body>
 </html>

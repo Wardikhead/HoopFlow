@@ -131,6 +131,7 @@ function renderNav() {
       <p class="nav-group-label">Start here</p>
       ${navLink('pipeline-section', '00', 'The request pipeline')}
       ${navLink('attack-lab', '✳', 'Attack lab')}
+      ${navLink('learn-section', '✧', 'Learning path', '', 'guided lessons teaching learn the whole thing beginner path')}
     </div>
     ${groups.map((group) => `
       <div class="nav-group" data-group="${esc(group.name)}">
@@ -155,7 +156,19 @@ function renderNav() {
       )).join('')}
     </div>
     <div class="nav-group">
+      <p class="nav-group-label">Reference</p>
+      ${navLink('glossary-section', 'Aa', 'The dictionary', '', 'dictionary glossary terms definitions xss csrf cookie hash')}
+    </div>
+    <div class="nav-group">
       <p class="nav-group-label">Practice</p>
+      ${navLink('gym-section', '✎', 'The debug gym', '', 'debug gym coding challenges write code practice')}
+      ${GYM_CHALLENGES.map((challenge) => navLink(
+        `gym-${challenge.id}`,
+        challenge.step,
+        challenge.title,
+        '',
+        gymSearchText(challenge),
+      )).join('')}
       ${navLink('quiz-section', '?', 'Check yourself')}
       ${navLink('doc-section', '!', 'Document fixes')}
     </div>
@@ -265,7 +278,7 @@ function renderNaive(section) {
   `;
 }
 
-function sectionBody(section) {
+function sectionBody(section, usedTerms = new Set()) {
   return `
     <ol class="steps">
       ${section.steps.map((step) => `<li>${esc(step)}</li>`).join('')}
@@ -274,7 +287,7 @@ function sectionBody(section) {
     ${section.naive ? renderNaive(section) : ''}
     <div class="why">
       <strong>Why it matters</strong>
-      <p>${esc(section.why)}</p>
+      <p>${decorateTerms(section.why, usedTerms)}</p>
     </div>
     ${section.caveat ? `<p class="caveat">${esc(section.caveat)}</p>` : ''}
   `;
@@ -283,6 +296,7 @@ function sectionBody(section) {
 function renderSection(section) {
   const on = studied.has(section.id);
   const label = section.label ?? String(section.num).padStart(2, '0');
+  const usedTerms = new Set();
 
   return `
     <article class="section" id="s-${section.id}" data-spy data-search="${esc(searchText(section))}">
@@ -301,8 +315,8 @@ function renderSection(section) {
           </button>
         </div>
       </header>
-      <p class="tldr">${esc(section.tldr)}</p>
-      ${sectionBody(section)}
+      <p class="tldr">${decorateTerms(section.tldr, usedTerms)}</p>
+      ${sectionBody(section, usedTerms)}
     </article>
   `;
 }
@@ -367,7 +381,7 @@ function renderQuiz() {
       </p>
       <div class="quiz-options">
         ${question.options.map((option, optionIndex) => `
-          <button class="quiz-opt" type="button" data-opt="${optionIndex}">${esc(option)}</button>
+          <button class="quiz-opt" type="button" data-opt="${optionIndex}"><span class="opt-key">${'ABCD'[optionIndex]}</span>${esc(option)}</button>
         `).join('')}
       </div>
       <p class="quiz-why" hidden></p>
@@ -385,6 +399,9 @@ function updateStats() {
   setText('statStops', PIPELINE.length);
   setText('statFeatures', FEATURES.length);
   setText('statQuiz', QUIZ.length);
+  setText('statGym', GYM_CHALLENGES.length);
+  setText('statLessons', LEARN_LESSONS.length);
+  setText('statTerms', GLOSSARY_TERMS.length);
 }
 
 function updateProgress() {
@@ -520,6 +537,23 @@ function initSearch() {
       section.classList.toggle('is-hidden', !hit);
     });
 
+    document.querySelectorAll('.gym-card[data-search]').forEach((card) => {
+      const hit = query === '' || card.dataset.search.includes(query);
+      card.classList.toggle('is-hidden', !hit);
+    });
+
+    document.querySelectorAll('.term-card[data-search]').forEach((card) => {
+      const hit = query === '' || card.dataset.search.includes(query);
+      card.classList.toggle('is-hidden', !hit);
+    });
+
+    document.querySelectorAll('.lesson[data-search]').forEach((card) => {
+      const hit = query === '' || card.dataset.search.includes(query);
+      card.classList.toggle('is-hidden', !hit);
+    });
+
+    if (query === '') applyGlossFilter();
+
     document.querySelectorAll('.nav-group').forEach((group) => {
       const figureLinks = group.querySelectorAll('.nav-link[data-search]');
       if (figureLinks.length === 0) return;
@@ -651,6 +685,42 @@ function initKeyboard() {
       closeMenu();
     }
   });
+}
+
+function initScrollChrome() {
+  const bar = document.getElementById('readBar');
+  const topbar = document.querySelector('.topbar');
+  const toTop = document.getElementById('toTop');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+
+  const update = () => {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = range > 0 ? Math.min(100, (window.scrollY / range) * 100) : 0;
+
+    if (bar) bar.style.width = `${percent}%`;
+    if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (toTop) toTop.classList.toggle('is-visible', window.scrollY > 620);
+
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }, { passive: true });
+
+  window.addEventListener('resize', update);
+
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  update();
 }
 
 function initDelegates() {
@@ -801,6 +871,8 @@ renderPipelineIntro();
 renderAttacks();
 renderQuiz();
 renderDocFixes();
+initTeach();
+initGym();
 updateStats();
 updateProgress();
 initSearch();
@@ -809,3 +881,4 @@ initMenu();
 initScrollSpy();
 initKeyboard();
 initDelegates();
+initScrollChrome();
