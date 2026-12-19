@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach guide — HoopFlow Tutorial</title>
+  <meta name="description" content="The complete HoopFlow Coach guide: find an open tournament, register a team, build the roster, submit eligibility and payment, and track your team.">
+  <meta name="theme-color" content="#f2f0ea">
+  <link rel="icon" type="image/png" href="assets/brand/hoopflow-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tutorial.css">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('hf-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body data-page="coach">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="rail" id="rail" data-rail aria-label="Tutorial navigation"></aside>
+  <header class="topbar" data-topbar></header>
+
+  <main id="main" class="doc-main" tabindex="-1">
+    <div class="wrap">
+
+      <section class="hero hero--guide" aria-labelledby="hero-title">
+        <svg class="hero__court" viewBox="0 0 640 480" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.3">
+            <rect x="70" y="50" width="500" height="380" rx="6"/>
+            <path d="M70 240h500M320 50v380"/>
+            <circle cx="320" cy="240" r="58"/>
+            <path d="M70 150h88v180H70M570 150h-88v180h88"/>
+          </g>
+          <path class="hero__play" d="M120 390c64-112 148-166 230-146 58 14 86 72 152 44" stroke="var(--brand-orange)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9"/>
+        </svg>
+        <span class="hero__ball" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--on-dark"><span class="ping"></span> Coach guide · 9 steps</p>
+          <h1 id="hero-title">Get your team on the court</h1>
+          <p class="hero__lede">From finding an open tournament to submitting your roster and following your team's run. This guide covers the whole <strong>Coach corner</strong>: registration, roster rules, eligibility, payment, and game-day views. <strong>About 15 minutes.</strong></p>
+          <div class="hero__meta">
+            <span class="meta-chip">9 steps</span>
+            <span class="meta-chip">About 15 minutes</span>
+            <span class="meta-chip">Coach account</span>
+            <span class="meta-chip">Real app screens</span>
+          </div>
+          <div class="hero-progress" data-guide-progress>
+            <div class="hero-progress__top"><span>Your progress in this guide</span><strong><span data-guide-done>0</span> / <span data-guide-total>9</span> steps</strong></div>
+            <span class="meter meter--on-dark" role="progressbar" aria-label="Coach guide progress" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span data-guide-fill></span></span>
+          </div>
+        </div>
+      </section>
+
+      <div data-step-rail></div>
+
+      <section class="steps" aria-label="Coach steps">
+
+        <article class="step reveal" id="step-1" data-step="step-1">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">1</span>
+            <div>
+              <p class="step__meta">Coach · Step 1</p>
+              <h2 class="step__title">Sign in to the Coach corner</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>Coach corner</strong> is the coach home page. It pulls together your teams, registration status, and the next game so you always know where to go.</p>
+            <ol class="do-list">
+              <li><strong>Sign in with your coach account.</strong> If you do not have one yet, <a href="start-here.html#step-2">create a Coach account</a> from the sign-in page.</li>
+              <li><strong>Land on the Coach corner.</strong> The welcome banner greets you; summary tiles show your teams and registration progress; shortcuts lead to registration, My team, bracket, and schedule.</li>
+              <li><strong>Use the left rail for your workspaces:</strong> Tournaments, Teams, Bracket, Schedule, Standings, Announcements, and Profile. Coaches do not see organizer tools such as Submissions, Payments, or the Audit log.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Coach corner dashboard with summary tiles, role shortcuts, and upcoming games.">
+                <img src="assets/screens/30-coach-dashboard.png" alt="Coach corner dashboard with a welcome banner, team summary tiles, coach shortcut buttons, and upcoming games." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Coach corner.</strong> Your team's status, shortcuts, and upcoming games in one place.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">New coach?</p>
+              <p>If you do not have an account yet, create one from the sign-in page and choose the Coach role. See <a href="start-here.html#step-2">Create your account</a>.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-1" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-2" data-step="step-2">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div>
+              <p class="step__meta">Coach · Step 2</p>
+              <h2 class="step__title">Find an open tournament</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Your team can only be registered while a tournament is open for registration. The <strong>Tournaments</strong> page shows which events are accepting teams.</p>
+            <ol class="do-list">
+              <li><strong>Open Tournaments from the rail.</strong> Each card shows the event name, division, venue, dates, and a status chip.</li>
+              <li><strong>Look for Registration open.</strong> In the sample data, <strong>Pasig Youth Hoopfest</strong> is open and accepts U17 teams. Active events such as the Summer Cup are already underway.</li>
+              <li><strong>Choose Register team</strong> on an open event to start your entry. If you already registered a team in that event, the button becomes <strong>My team</strong> instead.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Coach Tournaments page with Register team on the open Pasig Youth Hoopfest event and My team on the team's current event.">
+                <img src="assets/screens/31-coach-tournaments.png" alt="Coach view of the Tournaments page showing event cards with status chips and Register team or My team buttons." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Tournaments for coaches.</strong> Only events marked Registration open show a Register team button.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">One team per coach, per tournament</p>
+              <p>Each coach account can register <strong>one team per tournament</strong>. If the Register button is missing, check that the event is open, that you are signed in as a coach, and that you have not already entered a team in that event. You can still register another team in a different open tournament later.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-2" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-3" data-step="step-3">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div>
+              <p class="step__meta">Coach · Step 3</p>
+              <h2 class="step__title">Start the team registration</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Team registration is a four-step form: <strong>Team</strong>, <strong>Roster</strong>, <strong>Eligibility &amp; payment</strong>, and <strong>Review</strong>. You can move Back and Continue as often as you need before submitting.</p>
+            <ol class="do-list">
+              <li><strong>Choose Register team</strong> on an open tournament. The form opens with the event name and division in the header.</li>
+              <li><strong>Enter your team details:</strong> team name and city, and confirm the division you are entering.</li>
+              <li><strong>Choose Continue</strong> to move to the roster. On a training copy, you can press <strong>Fill sample data</strong> to populate the form with a ready-made team and roster for practice.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Team registration, Team step: division and team details with the four-step progress indicator and Save and continue action.">
+                <img src="assets/screens/32-coach-register-step1.png" alt="Team registration form, first step, with team name and city fields, division information, and the four-step registration progress bar." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Team registration, step 1.</strong> Team details first; roster, eligibility, and payment come next.</figcaption>
+            </figure>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-3" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-4" data-step="step-4">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">4</span>
+            <div>
+              <p class="step__meta">Coach · Step 4</p>
+              <h2 class="step__title">Build the roster</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The roster is the heart of your registration. HoopFlow checks its size, jersey numbers, and ages before the organizer can approve it.</p>
+            <ol class="do-list">
+              <li><strong>Add between 8 and 12 players.</strong> Each player needs a full name, a jersey number, a position, and a birthdate.</li>
+              <li><strong>Use jersey numbers 1 to 99, all different.</strong> HoopFlow will flag a number that is already taken in your roster.</li>
+              <li><strong>Enter each birthdate carefully.</strong> Each player must fall inside the age range for the division at the tournament start date. A player outside the range will block approval.</li>
+              <li><strong>Add, edit, or remove players</strong> until the list is right, then choose Continue to move to eligibility and payment.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Roster step with eight player rows showing name, jersey number, position, and birthdate fields.">
+                <img src="assets/screens/33-coach-register-roster.png" alt="Roster builder step with player rows for name, jersey number, position, and birthdate, plus add-player controls." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Roster.</strong> Every player needs a unique jersey number and a birthdate that fits the division.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">Roster size matters</p>
+              <p>You cannot submit with fewer than eight or more than twelve players. Check the birthdate format shown on the field and double-check the year; an age error is the most common reason a registration gets held up.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-4" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-5" data-step="step-5">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">5</span>
+            <div>
+              <p class="step__meta">Coach · Step 5</p>
+              <h2 class="step__title">Add eligibility and payment reference</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">This step collects the paperwork the organizer needs: eligibility evidence, parental consent, and proof of your entry-fee payment.</p>
+            <ol class="do-list">
+              <li><strong>Check eligibility documents and consent</strong> for each player. Upload or confirm the required documents where the form asks, and give consent for the players who need it.</li>
+              <li><strong>Choose a payment method:</strong> GCash, Maya, Bank transfer, or Cash. Send the entry fee to the account shown for the tournament.</li>
+              <li><strong>Enter the payment reference.</strong> It must be 6–24 letters, numbers, or dashes. Send the fee to the payment account shown for the tournament, and copy the reference exactly from your own receipt. Payment details in the screenshots are placeholders and must not be used for real payments.</li>
+              <li><strong>Choose Continue</strong> to reach the review step. You can return to fix any details before submitting.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Eligibility and payment step with document and consent status for players, payment method choices, and a payment reference field.">
+                <img src="assets/screens/34-coach-register-payment.png" alt="Eligibility and payment step in team registration with eligibility documents, consent status, payment method options, and a payment reference input." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Eligibility &amp; payment.</strong> Documents, consent, and the reference that proves you paid the entry fee.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Matching the reference</p>
+              <p>The organizer compares the reference you enter with the payment record. Always copy it from your own GCash, Maya, or bank receipt. You can update the reference later from My team while the registration is still editable.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-5" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-6" data-step="step-6">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">6</span>
+            <div>
+              <p class="step__meta">Coach · Step 6</p>
+              <h2 class="step__title">Review and submit</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The last step shows everything you entered in one place. This is your final check before the organizer sees the entry.</p>
+            <ol class="do-list">
+              <li><strong>Review the summary:</strong> team and division, the full roster with jersey numbers, eligibility and consent flags, and your payment method and reference.</li>
+              <li><strong>Use Back</strong> to fix anything that looks wrong. Nothing is sent until you submit.</li>
+              <li><strong>Choose Submit registration.</strong> The entry moves to <strong>pending</strong> review; the organizer approves or rejects it from Submissions.</li>
+              <li><strong>Open My team</strong> to watch the status change and to read any organizer feedback. Approval locks your roster.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Review step with a full summary of the team, roster, eligibility, and payment details and a Submit registration button.">
+                <img src="assets/screens/35-coach-register-review.png" alt="Review step of team registration summarizing team information, the player roster, eligibility, payment method and reference, with a Submit registration button." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Review.</strong> One last look at every detail, then submit for organizer approval.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">What happens after you submit</p>
+              <p>Your registration waits in the organizer's <strong>Submissions</strong> queue. Complete entries with valid ages are approved quickly. If the organizer rejects the entry, the reason appears on My team so you can fix it and submit again.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-6" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-7" data-step="step-7">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">7</span>
+            <div>
+              <p class="step__meta">Coach · Step 7</p>
+              <h2 class="step__title">Track and update your team</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>My team</strong> is your registration hub after you submit. It shows your status, roster, eligibility chips, payment details, and any message from the organizer.</p>
+            <ol class="do-list">
+              <li><strong>Open My team from the dashboard or the Tournaments page.</strong> The status banner shows whether the entry is pending, approved, or rejected, along with your team record.</li>
+              <li><strong>Check the status chips</strong> for eligibility, consent, and documents, and read <strong>Organizer feedback</strong> if there is any.</li>
+              <li><strong>Edit while the roster is open.</strong> Before approval you can add, edit, or remove players and change your payment reference with <strong>Update payment reference</strong>.</li>
+              <li><strong>After approval, the roster is locked</strong> (the page shows "Roster locked"). You can still open the <strong>Public profile</strong>, update your payment reference, and use <strong>Register another team</strong> for a different open tournament.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="My team page with registration status, team record, roster, eligibility and consent chips, payment reference, and organizer feedback.">
+                <img src="assets/screens/36-coach-my-team.png" alt="My team page showing the team's registration status banner, record, player roster, eligibility and consent status chips, and payment details." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>My team.</strong> Track approval, fix your payment reference, and read organizer feedback here.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">Plan ahead for the roster lock</p>
+              <p>Approval locks your roster and your seed. Double-check spellings, jersey numbers, and birthdates before you submit. If you need a roster change after approval, contact the organizer; you cannot edit players yourself once the lock is on.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-7" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-8" data-step="step-8">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">8</span>
+            <div>
+              <p class="step__meta">Coach · Step 8</p>
+              <h2 class="step__title">Follow the bracket and schedule</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Once the organizer generates the bracket and publishes the schedule, your path to the final is visible to everyone, including you.</p>
+            <ol class="do-list">
+              <li><strong>Open Bracket.</strong> Find your team in the tree, check your seed and first opponent, and follow the rounds as results are published.</li>
+              <li><strong>Open Schedule</strong> to see the date, court, and tip-off time for each of your games. Use the day list and court filters, or <strong>Subscribe</strong> to add the .ics calendar feed to your phone and <strong>Print</strong> for a paper copy.</li>
+              <li><strong>Check before you travel.</strong> If a game is rescheduled, the published schedule is the source of truth. Organizer announcements may also carry venue or time changes.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Coach bracket view with rounds, seeds, and your team's path to the final.">
+                  <img src="assets/screens/37-coach-bracket.png" alt="Coach view of the tournament bracket showing first-round games, scores, and the path through the semifinals and final." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Bracket.</strong> Your seed, your opponent, and who waits in the next round.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Coach schedule view with game dates, courts, tip-off times, Subscribe, and Print controls.">
+                  <img src="assets/screens/38-coach-schedule.png" alt="Coach view of the game schedule with date tabs, court filters, game times, and Subscribe and Print buttons." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Schedule.</strong> Court, date, and tip-off time for every game, ready to print or subscribe.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--tip">
+              <p class="notice__title">Coaches see the public pages</p>
+              <p>Coaches read the same bracket and schedule as fans. Only organizers can generate the bracket, rebuild the schedule, or enter scores. If something looks wrong, contact the organizer before the game starts.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-8" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-9" data-step="step-9">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">9</span>
+            <div>
+              <p class="step__meta">Coach · Step 9</p>
+              <h2 class="step__title">Read standings and announcements</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Know where your team stands and what the organizer needs you to know. These pages update automatically as results and notices are published.</p>
+            <ol class="do-list">
+              <li><strong>Open Standings.</strong> Read your wins, losses, points for and against, differential, and seed. The "Top 8 qualify" badge shows the playoff cut.</li>
+              <li><strong>Open Announcements.</strong> Coaches see notices sent to <strong>Everyone</strong> plus notices sent to <strong>Coaches</strong> only. Pinned notices appear first.</li>
+              <li><strong>Share the live scoreboard</strong> with parents and players: <code>/live/</code> plus the tournament slug, for example <code>/live/hoopflow-summer-cup</code>. It needs no login and updates every 20 seconds.</li>
+              <li><strong>Open Game stats</strong> from the bracket or matchups to see the official score, quarter scores, and player box scores. Coaches and fans get a read-only view.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Coach standings view with team records, point differential, seeds, and the playoff cut.">
+                  <img src="assets/screens/39-coach-standings.png" alt="Coach view of the standings table with wins, losses, points for and against, differential, and seed columns." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Standings.</strong> Computed from published results and forfeits.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Coach announcements feed showing Everyone and Coaches notices with categories and pinned items.">
+                  <img src="assets/screens/39b-coach-announcements.png" alt="Coach announcements page listing notices for Everyone and Coaches with categories, dates, and pinned notices." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Announcements.</strong> Coaches see targeted notices that fans do not.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-9" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="checklist reveal" aria-labelledby="coach-next-title">
+        <p class="eyebrow">Coach checklist</p>
+        <h2 id="coach-next-title">Before game day</h2>
+        <p>Run through this list once your registration is approved.</p>
+        <ul class="bullet-list bullet-list--check">
+          <li><strong>Registration status is Approved</strong> on My team. If it is pending, watch for organizer feedback.</li>
+          <li><strong>Payment is verified.</strong> Check that the reference on My team matches your receipt.</li>
+          <li><strong>You know your first opponent, court, and tip-off time</strong> from Bracket and Schedule.</li>
+          <li><strong>Your phone has the schedule.</strong> Use Subscribe on the Schedule page or share the live scoreboard with parents.</li>
+          <li><strong>You read the latest Coaches announcements</strong> for venue rules or schedule changes.</li>
+        </ul>
+        <div class="btn-row" style="margin-top: 18px;">
+          <a class="btn btn--primary" href="fan.html">Next: Fan guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="organizer.html">Organizer guide</a>
+          <a class="btn" href="index.html#troubleshooting">Troubleshooting &amp; FAQ</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/tutorial-data.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
+</body>
+</html>

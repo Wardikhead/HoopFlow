@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizer guide — HoopFlow Tutorial</title>
+  <meta name="description" content="The complete HoopFlow Organizer guide: create a tournament, review teams, verify payments, run the bracket and schedule, score games, publish results, and read the audit log.">
+  <meta name="theme-color" content="#f2f0ea">
+  <link rel="icon" type="image/png" href="assets/brand/hoopflow-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tutorial.css">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('hf-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body data-page="organizer">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="rail" id="rail" data-rail aria-label="Tutorial navigation"></aside>
+  <header class="topbar" data-topbar></header>
+
+  <main id="main" class="doc-main" tabindex="-1">
+    <div class="wrap">
+
+      <section class="hero hero--guide" aria-labelledby="hero-title">
+        <svg class="hero__court" viewBox="0 0 640 480" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.3">
+            <rect x="70" y="50" width="500" height="380" rx="6"/>
+            <path d="M70 240h500M320 50v380"/>
+            <circle cx="320" cy="240" r="58"/>
+            <path d="M70 150h88v180H70M570 150h-88v180h88"/>
+          </g>
+          <path class="hero__play" d="M120 390c64-112 148-166 230-146 58 14 86 72 152 44" stroke="var(--brand-orange)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9"/>
+        </svg>
+        <span class="hero__ball" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--on-dark"><span class="ping"></span> Organizer guide · 15 steps</p>
+          <h1 id="hero-title">Run the tournament desk</h1>
+          <p class="hero__lede">You own the event from setup to final buzzer. This guide walks through the full organizer workspace: tournaments, submissions, payments, teams, bracket, schedule, scoring, announcements, standings, and the audit log. <strong>About 20 minutes.</strong></p>
+          <div class="hero__meta">
+            <span class="meta-chip">15 steps</span>
+            <span class="meta-chip">About 20 minutes</span>
+            <span class="meta-chip">Organizer account</span>
+            <span class="meta-chip">Real app screens</span>
+          </div>
+          <div class="hero-progress" data-guide-progress>
+            <div class="hero-progress__top"><span>Your progress in this guide</span><strong><span data-guide-done>0</span> / <span data-guide-total>15</span> steps</strong></div>
+            <span class="meter meter--on-dark" role="progressbar" aria-label="Organizer guide progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span data-guide-fill></span></span>
+          </div>
+        </div>
+      </section>
+
+      <div data-step-rail></div>
+
+      <section class="steps" aria-label="Organizer steps">
+
+        <article class="step reveal" id="step-1" data-step="step-1">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">1</span>
+            <div>
+              <p class="step__meta">Organizer · Step 1</p>
+              <h2 class="step__title">Sign in to the Matchday desk</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The Matchday desk is the organizer home page. It shows the state of your events at a glance and gives you one-click routes to the task that needs attention next.</p>
+            <ol class="do-list">
+              <li><strong>Sign in with your organizer account.</strong> Organizer accounts are not self-registered. Use the account given to you by HoopFlow or your tournament administrator.</li>
+              <li><strong>Land on the Matchday desk.</strong> The page headline reads "Run the tournament". Summary tiles across the top count your events, teams, and pending work.</li>
+              <li><strong>Use the next actions and shortcuts</strong> to jump straight to tournaments, submissions, payments, or the active event. The active tournament card opens its workspace desk.</li>
+              <li><strong>Use the left rail</strong> for the full organizer tool set: Tournaments, Submissions, Payments, Teams, Bracket, Schedule, Matchups, Standings, Announcements, Audit log, and Profile.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Organizer Matchday desk with the active tournament, summary tiles, and next actions.">
+                <img src="assets/screens/10-organizer-dashboard.png" alt="Organizer Matchday desk showing the Run the tournament hero, summary KPI tiles, next actions, and the active HoopFlow Summer Cup card." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Matchday desk.</strong> Your daily starting point. The active tournament card sits beside the actions that need you.</figcaption>
+            </figure>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-1" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-2" data-step="step-2">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div>
+              <p class="step__meta">Organizer · Step 2</p>
+              <h2 class="step__title">Create a tournament</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The create wizard has three short steps: <strong>Basics</strong>, <strong>Format &amp; courts</strong>, and <strong>Review</strong>. A live preview on the right shows how the event will look.</p>
+            <ol class="do-list">
+              <li><strong>Open Tournaments and choose New tournament.</strong> The page title is "Create a tournament".</li>
+              <li><strong>Basics:</strong> enter the tournament name, division (U12, U14, U15, U17, or Open), venue, and dates. Choose <strong>Continue</strong>.</li>
+              <li><strong>Format &amp; courts:</strong> pick the format (single elimination, double elimination, or round robin), bracket size (2, 4, 8, 16, or 32 slots; round robin uses 2–16 teams), entry fee in PHP, payment method and account, courts, slot length, and rest minutes. Round-robin events also ask for legs and playoff teams.</li>
+              <li><strong>Review the summary,</strong> then choose <strong>Publish tournament</strong>. Publishing opens registration immediately, so the event status becomes <strong>Registration open</strong> and coaches can now register.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Create a tournament wizard: Basics, Format &amp; courts, and Review, with a live preview panel.">
+                <img src="assets/screens/12-tournament-create.png" alt="Create a tournament page with a three-step stepper, form fields for tournament basics and format, and a live tournament preview." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Create a tournament.</strong> Use Back and Continue between steps; publish only when the summary is right.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Publishing opens registration</p>
+              <p>There is no separate "open registration" switch. As soon as you publish, coaches can register, so finish the fee, payment account, and court details before you hit <strong>Publish tournament</strong>. The draft "CDO Grassroots Classic" shown in the screenshots has not been published.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-2" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-3" data-step="step-3">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div>
+              <p class="step__meta">Organizer · Step 3</p>
+              <h2 class="step__title">Find and open a tournament</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The Tournaments page lists every event you manage. Use it to find an event, check its status, and open its dedicated workspace, called the <strong>desk</strong>.</p>
+            <ol class="do-list">
+              <li><strong>Open Tournaments from the rail.</strong> Filter by status or division, or type a name into the search box.</li>
+              <li><strong>Read the card:</strong> the status chip (Draft, Registration open, Active, and so on), the approved and pending team counts, and the number of matches played.</li>
+              <li><strong>Choose Open desk</strong> to enter the tournament workspace. Bracket and Schedule buttons on the card jump directly to those pages for that event.</li>
+              <li><strong>On the desk,</strong> check the event header, status, venue, and dates, then use the tiles and shortcuts to move to submissions, payments, teams, bracket, or schedule.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Tournaments list with status filters, event cards, team counts, and Open desk actions.">
+                  <img src="assets/screens/11-tournaments.png" alt="Tournaments page listing the HoopFlow Summer Cup, Pasig Youth Hoopfest, and CDO Grassroots Classic with status chips and Open desk buttons." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Tournaments.</strong> Filter, search, then choose Open desk.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Tournament desk: one event's header, status, key numbers, and management shortcuts.">
+                  <img src="assets/screens/13-tournament-detail.png" alt="Tournament desk page for the HoopFlow Summer Cup with summary tiles and management shortcuts." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Tournament desk.</strong> One workspace for a single event.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-3" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-4" data-step="step-4">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">4</span>
+            <div>
+              <p class="step__meta">Organizer · Step 4</p>
+              <h2 class="step__title">Review team submissions</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">When a coach submits a registration, it waits in <strong>Submissions</strong> until you approve or reject it. Approval is what makes a team official and eligible for the bracket.</p>
+            <ol class="do-list">
+              <li><strong>Open Submissions.</strong> The tiles across the top count <strong>Pending review</strong>, <strong>Approved</strong>, <strong>Rejected</strong>, and <strong>Open registration</strong> events.</li>
+              <li><strong>Select a pending team and choose Review detail.</strong> Check the team information, roster, player ages, eligibility chips, consent, and attached documents.</li>
+              <li><strong>Choose Approve</strong> when everything is complete and eligible. If only eligibility paperwork is incomplete and your policy allows it, use <strong>Approve anyway</strong>. Age problems block approval, so the team must fix the roster first.</li>
+              <li><strong>Choose Reject</strong> when the entry cannot be accepted. A reason is mandatory and the coach sees it as organizer feedback. Ask for the exact fix so the coach can resubmit.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Submissions queue with Pending review, Approved, Rejected, and Open registration tiles and Review detail actions.">
+                  <img src="assets/screens/14-submissions.png" alt="Submissions page with summary tiles for pending, approved, and rejected entries and a queue of team registrations." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Submissions queue.</strong> Everything waiting for a decision in one list.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Submission review detail with roster, eligibility checks, and Approve, Approve anyway, and Reject actions.">
+                  <img src="assets/screens/15-submission-review.png" alt="Review detail page for a team submission showing team info, roster, eligibility status, and approve or reject buttons." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Review detail.</strong> Check the roster and eligibility before approving.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--warning">
+              <p class="notice__title">Approval locks the roster and seeds</p>
+              <p>Approving locks that team's roster and its seed. Approvals also close once seeds are locked for bracket generation. Review early entries promptly, and reject with a specific reason instead of leaving a team waiting.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-4" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-5" data-step="step-5">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">5</span>
+            <div>
+              <p class="step__meta">Organizer · Step 5</p>
+              <h2 class="step__title">Verify payments</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Coaches submit a payment method and reference when they register. Use <strong>Payments</strong> to check that the money arrived and record the result against the team.</p>
+            <ol class="do-list">
+              <li><strong>Open Payments.</strong> The tiles show <strong>Collected</strong>, <strong>Outstanding</strong>, <strong>Expected</strong>, and the <strong>Collection rate</strong>.</li>
+              <li><strong>Find the team</strong> in the list, then choose <strong>Verify payment</strong>. Choose <strong>Team detail</strong> if you need to review the registration first.</li>
+              <li><strong>Fill the verification:</strong> Method, Status (<strong>Paid in full</strong> or <strong>Partial payment</strong>), Reference, and Amount. Match the reference to the coach's GCash, Maya, bank transfer, or cash record.</li>
+              <li><strong>Choose Save verification.</strong> A partial payment stays outstanding until the balance is verified in a later entry.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Payments page with Collected, Outstanding, Expected, and Collection rate tiles and a Verify payment action for each team.">
+                <img src="assets/screens/16-payments.png" alt="Payments page showing collection summary tiles, payment status per team, and Verify payment buttons." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Payments.</strong> Track who has paid and open Verify payment to record the details.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Verify before you schedule?</p>
+              <p>Payment status does not stop you from generating a bracket, but checking payments before game day avoids surprises at the scorer's table. The coach's <strong>My team</strong> page shows the reference they submitted, and this page shows whether it is verified.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-5" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-6" data-step="step-6">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">6</span>
+            <div>
+              <p class="step__meta">Organizer · Step 6</p>
+              <h2 class="step__title">Check teams and team profiles</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>Teams</strong> is the directory for one tournament. Use it to scan every entry at once, then open a <strong>Team profile</strong> for the full picture of a single team.</p>
+            <ol class="do-list">
+              <li><strong>Open Teams.</strong> If no tournament is chosen, pick one first. Use <strong>Change tournament</strong> in the page header to switch events.</li>
+              <li><strong>Scan the team cards</strong> for record, coach, and city. Use the filters to narrow the list when an event has many teams.</li>
+              <li><strong>Choose Team profile</strong> to see the roster with jersey numbers, the coach, registration and payment details, and eligibility for the event.</li>
+              <li><strong>Use Review queue</strong> in the header to jump back to Submissions when a team is still waiting for a decision.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Teams directory for the selected tournament with Change tournament, Review queue, and one card per team.">
+                  <img src="assets/screens/17-teams.png" alt="Teams page for the HoopFlow Summer Cup with a grid of team cards and header buttons for Change tournament and Review queue." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Teams.</strong> One directory per tournament, with a filterable team card for each entry.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Team profile with roster, coach, record, registration, payment, and eligibility details visible to the organizer.">
+                  <img src="assets/screens/18-team-profile.png" alt="Team profile page showing the team name, coach, roster with jersey numbers, and organizer-only registration details." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Team profile.</strong> The organizer view includes private registration, payment, and eligibility details.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--info">
+              <p class="notice__title">Public vs. private view</p>
+              <p>Fans see a public version of the team profile with the team name, coach, city, roster, and record. Eligibility documents and payment details stay visible only to organizers and the team's own coach.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-6" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-7" data-step="step-7">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">7</span>
+            <div>
+              <p class="step__meta">Organizer · Step 7</p>
+              <h2 class="step__title">Generate and read the bracket</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The bracket turns approved teams into games. Open <strong>Bracket</strong>, choose the tournament, and review the seeding before you generate anything.</p>
+            <ol class="do-list">
+              <li><strong>Before a bracket exists,</strong> the page shows a <strong>Seed preview</strong>. Check the order, then choose <strong>Generate bracket</strong>. It needs at least two approved teams.</li>
+              <li><strong>If a slot has no opponent,</strong> the team gets a bye and advances automatically. To change the field before play starts, use <strong>Regenerate bracket</strong> or <strong>Edit slots</strong>.</li>
+              <li><strong>Read the bracket</strong> round by round: first round, quarterfinals, semifinals, and final. Team names, seeds, game numbers, and scores appear inside each tie.</li>
+              <li><strong>Publish results from Game scoring;</strong> winners then advance automatically to the next round. For a round-robin event, use <strong>Generate playoffs</strong> when the group stage is done.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Tournament bracket with rounds, seeds, game numbers, and published scores.">
+                <img src="assets/screens/19-bracket.png" alt="Bracket page for the HoopFlow Summer Cup showing rounds of games with team names, seeds, and scores." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Bracket.</strong> Rounds read left to right; winners move on as soon as a result is published.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">Generating locks the seeds</p>
+              <p>Seed order freezes when you generate the bracket, and pending approvals close at that point. Before any game has been played you can still regenerate or edit slots. After play starts, the bracket is driven by published results, so double-check scores before publishing.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-7" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-8" data-step="step-8">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">8</span>
+            <div>
+              <p class="step__meta">Organizer · Step 8</p>
+              <h2 class="step__title">Build and read the court schedule</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The schedule assigns every bracket game to a court, day, and tip-off time. It is built from the bracket, so generate the bracket first.</p>
+            <ol class="do-list">
+              <li><strong>Open Schedule and pick the tournament.</strong> Use the right-hand panel and choose <strong>Build schedule preview</strong>, then <strong>Build preview</strong> in the dialog.</li>
+              <li><strong>Review the preview.</strong> Check the day-by-day list and any conflict warnings. Close the dialog and adjust court or timing settings if you need a different plan.</li>
+              <li><strong>Choose Publish schedule</strong> to make the times visible to coaches and fans. Later, use <strong>Rebuild schedule</strong> for a new plan or <strong>Reschedule match</strong> on one game, then <strong>Save</strong>.</li>
+              <li><strong>On the published schedule,</strong> switch between calendar and list views, use <strong>Open day list</strong> and the court filters, or choose <strong>Subscribe</strong> to copy the calendar (.ics) feed link and <strong>Print</strong> for a paper copy.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Schedule page with day tabs, court filters, the schedule list, and the Build schedule preview panel.">
+                <img src="assets/screens/20-schedule.png" alt="Schedule page for the HoopFlow Summer Cup showing the schedule controls, day and court filters, game list, and the Build schedule preview panel." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Schedule.</strong> Build a preview first, clear conflicts, then publish the plan.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">Conflicts and locked results</p>
+              <p>Fix every conflict in the preview before publishing: a team or court cannot be in two places at once. Once results exist, schedule changes are locked so the official record stays consistent. Share the Subscribe link with coaches so home-game times land in their phone calendars.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-8" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-9" data-step="step-9">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">9</span>
+            <div>
+              <p class="step__meta">Organizer · Step 9</p>
+              <h2 class="step__title">Open matchups and official game stats</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>Matchups</strong> lists every game grouped by day. From there you open the official <strong>Game stats</strong> page for a single game and start scoring.</p>
+            <ol class="do-list">
+              <li><strong>Open Matchups and choose the tournament.</strong> Filter or search by day, court, or status, and use <strong>Print</strong> for a paper run sheet.</li>
+              <li><strong>Select a game</strong> to open <strong>Game stats</strong>. The page shows the scoreboard, quarter-by-quarter breakdown, and box scores for both teams.</li>
+              <li><strong>Choose In-game scoring</strong> for full scoring and player stats (next step), or <strong>Scorekeeper mode</strong> for a quick courtside console.</li>
+              <li><strong>For a scheduled game,</strong> use the <strong>Enter final score</strong> quick console with +1, +2, and +3 buttons, Undo, and Finalize score. For a published game, use <strong>Correct score</strong> instead.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Matchups list grouped by day with filters, search, Print, and a row for each game.">
+                  <img src="assets/screens/24-matches.png" alt="Matchups page listing games by day with team names, court, time, status, and score." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Matchups.</strong> Every game by day, court, and status.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Game stats page with the final score, quarter breakdown, box scores, and In-game scoring and Scorekeeper mode buttons.">
+                  <img src="assets/screens/21-game-stats.png" alt="Official game stats page for a finished 78 to 70 quarterfinal with the scoreboard, quarter scores, and player box scores." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Game stats.</strong> Scoreboard, quarter scores, and box scores in one view.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--tip">
+              <p class="notice__title">Organizers only</p>
+              <p>Scoring controls appear for signed-in organizers. Coaches and fans can read the same Game stats page, but fans get a read-only fan view with no edit buttons.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-9" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-10" data-step="step-10">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">10</span>
+            <div>
+              <p class="step__meta">Organizer · Step 10</p>
+              <h2 class="step__title">Enter scores and player stats</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>In-game scoring</strong> screen is the official scorebook. Record quarter scores, the final score, and player stats, then publish the result to update the bracket and standings.</p>
+            <ol class="do-list">
+              <li><strong>Open In-game scoring</strong> from a game's Game stats page. If you enter from the scoring page directly, pick the match and check that both teams are set.</li>
+              <li><strong>Record points by quarter</strong> on the Q1–Q4 tabs. Use <strong>Add overtime</strong> for extra periods and <strong>Remove last OT</strong> if you added one by mistake. Enter each team's <strong>Final score</strong>.</li>
+              <li><strong>Fill the player lines:</strong> FG made/attempted, 3PT made/attempted, FT made/attempted, REB, AST, STL, BLK, TO, and PF. Points (PTS) are calculated from the shooting entries. Fix any warning that says player points do not match the final score or that points are unassigned.</li>
+              <li><strong>Choose Save</strong> to keep a draft, or <strong>Publish result</strong> (or <strong>Publish Game N</strong>) when everything is correct. To fix a published game, choose <strong>Correct score</strong>, enter a mandatory reason, and choose <strong>Save correction</strong>.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="In-game scoring screen with quarter tabs, team points, final score, player stat columns, and Save and Publish result buttons.">
+                <img src="assets/screens/22-game-scoring.png" alt="Game scoring page with quarter tabs, final score fields, player stat entry columns for field goals, rebounds, assists, steals, blocks, turnovers, and fouls, and Save and Publish result buttons." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>In-game scoring.</strong> The scorebook for one game. Save a draft anytime; publish when the numbers add up.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">Publishing has consequences</p>
+              <p>Publishing a result advances the winner in the bracket, updates the standings, and locks the schedule. If you must change a published score, use <strong>Correct score</strong> and give a clear reason; the change is recorded in the audit log. Never publish a result with unassigned player points.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-10" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-11" data-step="step-11">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">11</span>
+            <div>
+              <p class="step__meta">Organizer · Step 11</p>
+              <h2 class="step__title">Publish announcements</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Announcements keep everyone aligned: schedule changes, venue rules, eligibility reminders, or a simple welcome. Each notice is sent to a specific audience.</p>
+            <ol class="do-list">
+              <li><strong>Open Announcements.</strong> The tiles count visible notices, pinned notices, tournaments covered, and categories. Existing notices can be previewed and managed in the list.</li>
+              <li><strong>Start a new announcement.</strong> Write a <strong>Headline</strong> (up to 320 characters) and a <strong>Message</strong>, then choose a category: General, Schedule, Venue, or Eligibility.</li>
+              <li><strong>Choose the audience:</strong> Everyone, Coaches, Organizers, Fans, or specific users. Tick <strong>Pin to the top</strong> for must-read news. Check the live preview, or use <strong>Draft with AI</strong> when it is available on your deployment.</li>
+              <li><strong>Choose Publish announcement.</strong> Pinned notices lead the feed and appear on dashboards; drafts stay hidden.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Announcements page with notice tiles, filters, and the list of published and pinned announcements.">
+                  <img src="assets/screens/25-announcements.png" alt="Announcements page listing notices with audience labels, categories, and pinned indicators." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Announcements.</strong> Visible notices, pinned items, and their audiences.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="New announcement form with headline, message, category, audience, Pin to the top, and live preview.">
+                  <img src="assets/screens/26-announcement-create.png" alt="Create announcement page with a headline field, message editor, category and audience selectors, a pin option, and a live preview." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>New announcement.</strong> Pick the audience carefully; fans only see "Everyone" notices.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--tip">
+              <p class="notice__title">Who sees what</p>
+              <p>Fans see notices sent to <strong>Everyone</strong> only. Coaches see <strong>Everyone</strong> and <strong>Coaches</strong> notices. Use a targeted audience for operational messages such as payment deadlines, and "Everyone" for public news.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-11" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-12" data-step="step-12">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">12</span>
+            <div>
+              <p class="step__meta">Organizer · Step 12</p>
+              <h2 class="step__title">Share the live scoreboard</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The live scoreboard is a public page for game day. Parents, players, and fans can follow scores from the stands or from home without signing in.</p>
+            <ol class="do-list">
+              <li><strong>Open the public address</strong> <code>/live/</code> followed by the tournament slug, for example <code>/live/hoopflow-summer-cup</code>.</li>
+              <li><strong>Check the game cards.</strong> Each card shows the matchup, current status, and score. The page says "Updates every 20 seconds", so nobody needs to refresh.</li>
+              <li><strong>Share the link</strong> in your group chat, on Facebook, or in an announcement. The page also has Home and Dashboard buttons for moving around the site.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Public live scoreboard showing game cards, the update interval note, and Home and Dashboard buttons.">
+                <img src="assets/screens/29-live-scoreboard.png" alt="Public live scoreboard page with game cards showing matchups and scores, a note that it updates every 20 seconds, and Home and Dashboard buttons." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Live scoreboard.</strong> No login, no refresh, and safe to share with the crowd.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">It stays read-only</p>
+              <p>Visitors cannot change anything from the live scoreboard. You update the numbers from <strong>In-game scoring</strong> or the quick score console, and the public page picks them up automatically.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-12" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-13" data-step="step-13">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">13</span>
+            <div>
+              <p class="step__meta">Organizer · Step 13</p>
+              <h2 class="step__title">Read standings</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>Standings</strong> turns published results and forfeits into a live table. Nothing is typed by hand; if a score is right, the table is right.</p>
+            <ol class="do-list">
+              <li><strong>Open Standings and choose the tournament.</strong> Summary tiles show the leader, the playoff cut, the best point differential, and the number of results counted.</li>
+              <li><strong>Read each row:</strong> wins (W), losses (L), points for (PF), points against (PA), differential (+/−), and seed. A "Top 8 qualify" badge marks the playoff line.</li>
+              <li><strong>Use the filters</strong> (All teams, Playoff cut, With a win, Winless) and the search box to answer quick questions.</li>
+              <li><strong>Tiebreakers follow the table order,</strong> so seed order on the bracket is the same seed shown here. If a number looks wrong, check the game result first, then correct it from Game stats.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Standings table with the leader, playoff cut line, filters, and columns for wins, losses, points for and against, differential, and seed.">
+                <img src="assets/screens/23-standings.png" alt="Standings page for the HoopFlow Summer Cup with tournament selector, summary tiles, filter chips, and team standings table." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Standings.</strong> Computed from published scores and forfeits; the playoff cut is marked.</figcaption>
+            </figure>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-13" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-14" data-step="step-14">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">14</span>
+            <div>
+              <p class="step__meta">Organizer · Step 14</p>
+              <h2 class="step__title">Follow the audit trail</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>Audit log</strong> records important changes so you can answer "who changed that, and when?" without digging through messages.</p>
+            <ol class="do-list">
+              <li><strong>Open Audit log.</strong> The tile row counts entries, corrections, approvals, and payments recorded.</li>
+              <li><strong>Search or filter</strong> by entity or action to find a specific approval, payment verification, or score correction.</li>
+              <li><strong>Read the newest entries first.</strong> Each entry shows who acted, what changed, and the old and new values side by side.</li>
+              <li><strong>Use it after a correction.</strong> When a score is corrected, the mandatory reason and the previous score are both captured here for review.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Audit log with entry, correction, approval, and payment tiles, filters, and a newest-first list of changes with old and new values.">
+                <img src="assets/screens/27-audit-log.png" alt="Audit log page with summary tiles, search and filter controls, and a list of recorded changes showing old and new values." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Audit log.</strong> The official history of approvals, payments, and corrections.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">Organizer-only</p>
+              <p>The audit log is visible to organizer accounts only. Coaches see the result of an action in their own workspace (for example, organizer feedback on My team or an updated bracket) but they do not see the full log.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-14" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-15" data-step="step-15">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">15</span>
+            <div>
+              <p class="step__meta">Organizer · Step 15</p>
+              <h2 class="step__title">Tune the workspace and sign out</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Make HoopFlow comfortable for long scoring days, then sign out safely, especially on a shared scorer's table.</p>
+            <ol class="do-list">
+              <li><strong>Open Profile from the account menu</strong> at the bottom of the rail. Under Appearance choose your Theme (Light, System, or Dark), Density (Comfortable or Compact), and Motion (System or Reduced).</li>
+              <li><strong>Review Role shortcuts and Keyboard shortcuts</strong> on the same page to jump faster between your workspaces.</li>
+              <li><strong>Change your password</strong> if needed, and use <strong>Active sessions</strong> to sign out other sessions on devices you no longer use.</li>
+              <li><strong>To leave, open the account menu and choose Log out,</strong> then confirm. On a shared computer, also sign out other sessions.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Profile and settings page with Appearance options for theme, density, and motion, plus password, active sessions, shortcuts, and log out.">
+                <img src="assets/screens/28-profile.png" alt="Profile settings page with Theme, Density, and Motion controls, change password fields, active sessions, and role and keyboard shortcuts." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Profile.</strong> Theme, density, motion, password, sessions, and shortcuts in one place.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Scorer's table tip</p>
+              <p><strong>Compact</strong> density fits more rows on a small laptop, and <strong>Reduced</strong> motion stops decorative animation during a long game day. Both settings belong to your account, so a shared tablet can switch back just as easily.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-15" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="checklist reveal" aria-labelledby="closeout-title">
+        <p class="eyebrow">Matchday close-out</p>
+        <h2 id="closeout-title">Before you call it a day</h2>
+        <p>Run this quick list after the last game. Each line links to the step that explains it.</p>
+        <ul class="bullet-list bullet-list--check">
+          <li><strong>Every team is approved or rejected</strong> with a clear reason. See <a href="#step-4">Review team submissions</a>.</li>
+          <li><strong>Payments are verified</strong> and outstanding balances are known. See <a href="#step-5">Verify payments</a>.</li>
+          <li><strong>The bracket and schedule are published</strong> with no conflicts. See <a href="#step-7">Generate and read the bracket</a> and <a href="#step-8">Build and read the court schedule</a>.</li>
+          <li><strong>All results are published</strong> with player points matching the final score. See <a href="#step-10">Enter scores and player stats</a>.</li>
+          <li><strong>Standings and the live scoreboard</strong> show the right numbers. See <a href="#step-13">Read standings</a> and <a href="#step-12">Share the live scoreboard</a>.</li>
+          <li><strong>Any correction has a reason</strong> and appears in the audit log. See <a href="#step-14">Follow the audit trail</a>.</li>
+        </ul>
+        <div class="btn-row" style="margin-top: 18px;">
+          <a class="btn btn--primary" href="coach.html">Next: Coach guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="fan.html">Fan guide</a>
+          <a class="btn" href="index.html#troubleshooting">Troubleshooting &amp; FAQ</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/tutorial-data.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
+</body>
+</html>

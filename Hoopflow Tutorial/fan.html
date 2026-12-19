@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fan guide — HoopFlow Tutorial</title>
+  <meta name="description" content="The complete HoopFlow Fan and Parent guide: follow the bracket, schedule, standings, announcements, live scores, and phone layout, and know what stays private.">
+  <meta name="theme-color" content="#f2f0ea">
+  <link rel="icon" type="image/png" href="assets/brand/hoopflow-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tutorial.css">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('hf-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body data-page="fan">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="rail" id="rail" data-rail aria-label="Tutorial navigation"></aside>
+  <header class="topbar" data-topbar></header>
+
+  <main id="main" class="doc-main" tabindex="-1">
+    <div class="wrap">
+
+      <section class="hero hero--guide" aria-labelledby="hero-title">
+        <svg class="hero__court" viewBox="0 0 640 480" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.3">
+            <rect x="70" y="50" width="500" height="380" rx="6"/>
+            <path d="M70 240h500M320 50v380"/>
+            <circle cx="320" cy="240" r="58"/>
+            <path d="M70 150h88v180H70M570 150h-88v180h88"/>
+          </g>
+          <path class="hero__play" d="M120 390c64-112 148-166 230-146 58 14 86 72 152 44" stroke="var(--brand-orange)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9"/>
+        </svg>
+        <span class="hero__ball" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--on-dark"><span class="ping"></span> Fan / Parent guide · 8 steps</p>
+          <h1 id="hero-title">Follow every game courtside</h1>
+          <p class="hero__lede">You do not need to run a tournament to enjoy one. This guide shows how to follow the bracket, schedule, standings, announcements, and live scores from any screen, and what stays private. <strong>About 10 minutes.</strong></p>
+          <div class="hero__meta">
+            <span class="meta-chip">8 steps</span>
+            <span class="meta-chip">About 10 minutes</span>
+            <span class="meta-chip">Fan account</span>
+            <span class="meta-chip">Phone friendly</span>
+          </div>
+          <div class="hero-progress" data-guide-progress>
+            <div class="hero-progress__top"><span>Your progress in this guide</span><strong><span data-guide-done>0</span> / <span data-guide-total>8</span> steps</strong></div>
+            <span class="meter meter--on-dark" role="progressbar" aria-label="Fan guide progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span data-guide-fill></span></span>
+          </div>
+        </div>
+      </section>
+
+      <div data-step-rail></div>
+
+      <section class="steps" aria-label="Fan steps">
+
+        <article class="step reveal" id="step-1" data-step="step-1">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">1</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 1</p>
+              <h2 class="step__title">Sign in to your Courtside pass</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>Courtside pass</strong> is the fan home page. It gathers shortcuts to the bracket, schedule, standings, and announcements, so you can reach any of them in one tap.</p>
+            <ol class="do-list">
+              <li><strong>Sign in with your fan account.</strong> If you do not have one yet, <a href="start-here.html#step-2">create a free Fan account</a> from the sign-in page.</li>
+              <li><strong>Land on the Courtside pass.</strong> The welcome banner greets you, shortcut tiles lead to the main fan pages, and the latest announcements appear below.</li>
+              <li><strong>Use the rail</strong> to open Bracket, Schedule, Standings, Announcements, Teams, or Profile. On a phone, the same pages live in the bottom navigation and the More sheet.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Courtside pass fan dashboard with the welcome banner, shortcut tiles, and latest announcements.">
+                <img src="assets/screens/40-fan-dashboard.png" alt="Courtside pass fan dashboard with a welcome banner, shortcut tiles to the bracket, schedule, standings, and announcements, and a latest announcements feed." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Courtside pass.</strong> Your home base for following the tournament.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">You can look around without an account</p>
+              <p>Public pages such as the bracket, schedule, standings, and live scoreboard work without signing in. Signing in adds the fan dashboard and lets you see announcements addressed to Fans.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-1" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-2" data-step="step-2">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 2</p>
+              <h2 class="step__title">Follow the bracket</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>Bracket</strong> shows every round of the tournament and who plays whom. It updates itself as the organizer publishes each result.</p>
+            <ol class="do-list">
+              <li><strong>Open Bracket from the rail or your dashboard.</strong> If more than one tournament is available, choose the event you want to follow.</li>
+              <li><strong>Read the rounds from left to right:</strong> first round, quarterfinals, semifinals, and the final. Each tie shows the teams, their seeds, and the score once the game is finished.</li>
+              <li><strong>Follow the winners.</strong> When a result is published, the winning team appears in the next round automatically. A team with no first-round opponent gets a bye.</li>
+              <li><strong>Select a game</strong> to open its <strong>Game stats</strong> page with the quarter breakdown and player box scores.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Fan bracket view with rounds, seeds, game scores, and advancing winners.">
+                <img src="assets/screens/41-fan-bracket.png" alt="Fan view of the tournament bracket with round-by-round matchups, team names, seeds, and scores." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Bracket.</strong> See who plays next and how each team reached that round.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">Fans never change the bracket</p>
+              <p>The bracket is driven by published results. If a score looks wrong, it can only be corrected by an organizer through <strong>Correct score</strong>, and the change is recorded in the audit log.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-2" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-3" data-step="step-3">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 3</p>
+              <h2 class="step__title">Check the schedule</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">The <strong>Schedule</strong> tells you when and where each game tips off. It is published by the organizer and reflects any rescheduling.</p>
+            <ol class="do-list">
+              <li><strong>Open Schedule and choose the tournament.</strong> Switch between the calendar view and the list of days, and use the court filters to focus on one venue.</li>
+              <li><strong>Use Open day list</strong> to see every game for a single day in tip-off order, with teams, court, and time.</li>
+              <li><strong>Choose Subscribe</strong> to copy the calendar (.ics) feed link into your phone's calendar, so updates land in one place. Use <strong>Print</strong> if you prefer paper.</li>
+              <li><strong>Check again before you travel.</strong> Organizers can reschedule a match; the published schedule and announcements always hold the latest time.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Fan schedule view with day tabs, court filters, game times, Open day list, Subscribe, and Print.">
+                <img src="assets/screens/42-fan-schedule.png" alt="Fan view of the game schedule with date selectors, court filters, a list of games with times, and Open day list, Subscribe, and Print buttons." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Schedule.</strong> Filter by court, jump to a day, or subscribe so you never miss a tip-off.</figcaption>
+            </figure>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-3" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-4" data-step="step-4">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">4</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 4</p>
+              <h2 class="step__title">Read standings and results</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>Standings</strong> shows how every team is doing, calculated from published scores and forfeits. Nothing is entered by hand, so it always matches the official results.</p>
+            <ol class="do-list">
+              <li><strong>Open Standings and choose the tournament.</strong> The tiles at the top call out the leader, the playoff cut, the best point differential, and the number of results counted.</li>
+              <li><strong>Read the table:</strong> wins (W), losses (L), points for (PF), points against (PA), differential (+/−), and seed. The "Top 8 qualify" badge marks the playoff line.</li>
+              <li><strong>Use the filters</strong> (All teams, Playoff cut, With a win, Winless) and the search box to find a team quickly.</li>
+              <li><strong>Open Matchups</strong> for a by-day list of games and results, and select any game for its <strong>Game stats</strong> page with quarter scores and player box scores.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Fan standings view with summary tiles, team filters, and columns for wins, losses, points, differential, and seed.">
+                <img src="assets/screens/43-fan-standings.png" alt="Fan view of the standings table with the leader tile, filter chips, and team rows showing wins, losses, points for and against, differential, and seed." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Standings.</strong> The table updates as soon as a result is published.</figcaption>
+            </figure>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-4" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-5" data-step="step-5">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">5</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 5</p>
+              <h2 class="step__title">Catch announcements</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead"><strong>Announcements</strong> is where the organizer posts schedule changes, venue rules, and general news. As a fan, you see the notices meant for everyone.</p>
+            <ol class="do-list">
+              <li><strong>Open Announcements from the rail or your dashboard.</strong> Each notice shows a category chip, the date, and the message.</li>
+              <li><strong>Read pinned notices first.</strong> Pinned announcements sit at the top of the feed and also appear on your dashboard because they are important.</li>
+              <li><strong>Check before each game day.</strong> Venue reminders and weather or schedule changes are posted here before anywhere else.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Fan announcements feed with pinned notices, category chips, and dates.">
+                <img src="assets/screens/44-fan-announcements.png" alt="Fan announcements feed showing pinned notices with category chips and dates." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Announcements.</strong> Pinned notices lead the feed; category chips tell you what a notice is about.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Why some notices are missing</p>
+              <p>Announcements are filtered by audience. Fans only see notices sent to <strong>Everyone</strong>. Notices addressed to Coaches or Organizers are private to those roles, and drafts stay hidden until they are published.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-5" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-6" data-step="step-6">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">6</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 6</p>
+              <h2 class="step__title">Watch the live scoreboard</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Game day has two places to watch: the public <strong>live scoreboard</strong> for scores as they happen, and the official <strong>Game stats</strong> page for the full story of a finished game.</p>
+            <ol class="do-list">
+              <li><strong>Open the live scoreboard</strong> at <code>/live/</code> followed by the tournament slug, for example <code>/live/hoopflow-summer-cup</code>. No sign-in is needed, so you can share it with family and friends.</li>
+              <li><strong>Check the game cards.</strong> The page says "Updates every 20 seconds" and refreshes itself, so leave it open during the game. Home and Dashboard buttons sit at the top.</li>
+              <li><strong>Open Game stats</strong> from the bracket or matchups after the game to see the final score, quarter-by-quarter scoring, and player box scores.</li>
+              <li><strong>Remember it is read-only for fans.</strong> The fan view shows "Read-only fan view" instead of scoring buttons. Only the organizer's scorekeeper can change a number.</li>
+            </ol>
+            <div class="shot-grid">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Fan game stats view with the final score, quarter breakdown, and player box scores in read-only mode.">
+                  <img src="assets/screens/45-fan-game-stats.png" alt="Fan game stats page showing the final score, quarter-by-quarter scoring, and player box scores with a read-only fan view notice." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Game stats.</strong> Final score, quarter breakdown, and box scores, read-only for fans.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Public live scoreboard with game cards, auto-refresh note, and Home and Dashboard buttons.">
+                  <img src="assets/screens/29-live-scoreboard.png" alt="Public live scoreboard with game cards showing matchups and scores and a note that the page updates every 20 seconds." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Live scoreboard.</strong> Public, no login, and refreshed every 20 seconds.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-6" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-7" data-step="step-7">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">7</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 7</p>
+              <h2 class="step__title">Use HoopFlow on your phone</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Most fans follow the games from a phone. The phone layout swaps the side rail for a fixed bottom bar, stacks cards into one column, and makes screenshots and standings easy to read on a small screen.</p>
+            <ol class="do-list">
+              <li><strong>Use the bottom bar:</strong> Home, Bracket, Schedule, Standings, and More. These are the pages you check most often on game day.</li>
+              <li><strong>Tap More</strong> to open a sheet with the remaining links, such as Announcements, Teams, and Profile.</li>
+              <li><strong>Scroll the schedule horizontally</strong> to reach later days, and use the day list for a quick view of one date.</li>
+              <li><strong>Bookmark the page</strong> or add it to your home screen from your mobile browser menu for one-tap access. No app store download is needed.</li>
+            </ol>
+            <div class="shot-row" role="list" aria-label="HoopFlow mobile screens">
+              <figure class="shot" role="listitem">
+                <button type="button" class="shot__btn" data-zoom data-caption="Phone view of the fan dashboard with the welcome banner, shortcut tiles, and bottom navigation.">
+                  <img src="assets/screens/47-fan-mobile-dashboard.png" alt="Phone view of the fan dashboard with a welcome banner, shortcut tiles, and the bottom navigation bar." width="390" height="844" loading="lazy">
+                </button>
+                <figcaption>Fan dashboard on a phone</figcaption>
+              </figure>
+              <figure class="shot" role="listitem">
+                <button type="button" class="shot__btn" data-zoom data-caption="Phone view of the schedule with day controls and game times.">
+                  <img src="assets/screens/48-fan-mobile-schedule.png" alt="Phone view of the schedule page with day controls and game times." width="390" height="844" loading="lazy">
+                </button>
+                <figcaption>Schedule on a phone</figcaption>
+              </figure>
+              <figure class="shot" role="listitem">
+                <button type="button" class="shot__btn" data-zoom data-caption="Phone view of the bracket.">
+                  <img src="assets/screens/50-fan-mobile-bracket.png" alt="Phone view of the bracket showing matchups and scores." width="390" height="844" loading="lazy">
+                </button>
+                <figcaption>Bracket on a phone</figcaption>
+              </figure>
+              <figure class="shot" role="listitem">
+                <button type="button" class="shot__btn" data-zoom data-caption="Phone More sheet with the remaining fan links.">
+                  <img src="assets/screens/49-mobile-more-menu.png" alt="Phone view of the More sheet opened from the bottom navigation, listing the remaining links." width="390" height="844" loading="lazy">
+                </button>
+                <figcaption>The More sheet</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--tip">
+              <p class="notice__title">Tap a phone screenshot to zoom</p>
+              <p>The four phone screens above are real captures at 390 × 844 pixels. Select any one to open it larger.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-7" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-8" data-step="step-8">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">8</span>
+            <div>
+              <p class="step__meta">Fan / Parent · Step 8</p>
+              <h2 class="step__title">Know what stays private</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">HoopFlow shows fans the basketball story and keeps the paperwork with the people who need it. Knowing the line helps you understand why some details are not on a public page.</p>
+            <ol class="do-list">
+              <li><strong>Public to fans:</strong> tournament details, brackets, schedules, standings, published game stats, public team cards and profiles (team name, coach, city, roster, record), and announcements sent to Everyone.</li>
+              <li><strong>Private to each team and the organizer:</strong> eligibility documents, consent status, payment method, payment reference, verified amounts, registration status details, and organizer feedback.</li>
+              <li><strong>Your own account</strong> is private too. Your name, email, and password live under Profile; only you can change your theme, density, motion, or password.</li>
+              <li><strong>Need a correction?</strong> Contact the team's coach or the organizer. Fans cannot edit rosters, scores, payments, or announcements.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Example of a coach-only My team view: registration status, roster, eligibility, consent, payment reference, and organizer feedback stay private.">
+                <img src="assets/screens/36-coach-my-team.png" alt="Coach My team page showing private registration details, eligibility and consent chips, payment reference, and organizer feedback that fans cannot see." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>What fans do not see.</strong> This is a coach's My team page. Eligibility, consent, payment reference, and organizer feedback stay private.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">The public team profile</p>
+              <p>When you open a team from the Teams page, fans see the public version: team name, coach, city, roster, and record. If a team's registration is not approved for the selected tournament, its profile is not available to fans.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-8" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="checklist reveal" aria-labelledby="fan-next-title">
+        <p class="eyebrow">Courtside checklist</p>
+        <h2 id="fan-next-title">Game-day ready in one minute</h2>
+        <p>Do these five things and you will never miss a tip-off.</p>
+        <ul class="bullet-list bullet-list--check">
+          <li><strong>Bookmark the live scoreboard</strong> at <code>/live/</code> plus the tournament slug.</li>
+          <li><strong>Subscribe to the schedule</strong> so game times appear in your phone calendar.</li>
+          <li><strong>Check announcements</strong> for schedule or venue changes before you leave.</li>
+          <li><strong>Find your team in the bracket</strong> and know its first opponent.</li>
+          <li><strong>Follow the standings</strong> to see the race for the playoff cut.</li>
+        </ul>
+        <div class="btn-row" style="margin-top: 18px;">
+          <a class="btn btn--primary" href="index.html#roles">Back to all guides <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="organizer.html">Organizer guide</a>
+          <a class="btn" href="coach.html">Coach guide</a>
+          <a class="btn" href="index.html#troubleshooting">Troubleshooting &amp; FAQ</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/tutorial-data.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
+</body>
+</html>

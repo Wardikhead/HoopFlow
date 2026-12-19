@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoopFlow Tutorial — Step-by-step guides for organizers, coaches, and fans</title>
+  <meta name="description" content="Learn HoopFlow step by step with real app screenshots: organizer, coach, and fan guides, sample data notes, and troubleshooting.">
+  <meta name="theme-color" content="#f2f0ea">
+  <link rel="icon" type="image/png" href="assets/brand/hoopflow-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tutorial.css">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('hf-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="rail" id="rail" data-rail aria-label="Tutorial navigation"></aside>
+  <header class="topbar" data-topbar></header>
+
+  <main id="main" class="doc-main" tabindex="-1">
+    <div class="wrap">
+
+      <section class="hero hero--home" aria-labelledby="hero-title">
+        <svg class="hero__court" viewBox="0 0 640 480" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.3">
+            <rect x="70" y="50" width="500" height="380" rx="6"/>
+            <path d="M70 240h500M320 50v380"/>
+            <circle cx="320" cy="240" r="58"/>
+            <path d="M70 150h88v180H70M570 150h-88v180h88"/>
+            <circle cx="320" cy="240" r="138" opacity=".4"/>
+          </g>
+          <path class="hero__play" d="M120 390c64-112 148-166 230-146 58 14 86 72 152 44" stroke="var(--brand-orange)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9"/>
+        </svg>
+        <span class="hero__ball" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--on-dark"><span class="ping"></span> HoopFlow Tutorial</p>
+          <h1 id="hero-title">Run the tournament.<br><span class="accent">Follow every game.</span></h1>
+          <p class="hero__lede">HoopFlow puts tournament setup, team registration, brackets, schedules, live scores, and announcements in one workspace. This guide shows each role what to do next, with <strong>real screenshots from the app</strong>.</p>
+          <div class="hero__meta">
+            <span class="meta-chip">38 steps</span>
+            <span class="meta-chip">3 role guides</span>
+            <span class="meta-chip">Real app screenshots</span>
+            <span class="meta-chip">Works offline</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="start-here.html">Start here: sign in &amp; accounts <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#roles">Choose your role</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero-shot">
+            <div class="hero-shot__bar" aria-hidden="true"><span></span><span></span><span></span><span class="hero-shot__url">HoopFlow · Organizer / Matchday desk</span></div>
+            <button type="button" class="hero-shot__btn" data-zoom data-caption="Organizer Matchday desk: the active tournament, four summary tiles, and next actions from the guide's sample data.">
+              <img src="assets/screens/10-organizer-dashboard.png" alt="HoopFlow Organizer Matchday desk showing the HoopFlow Summer Cup, four summary tiles, and next action buttons." width="1440" height="1000">
+              <span class="shot__hint">Click to enlarge</span>
+            </button>
+          </div>
+          <span class="hero-float hero-float--top">Real app screen</span>
+          <span class="hero-float hero-float--bottom"><span class="hero-float__dot"></span> Organizer · 15 steps</span>
+        </div>
+      </section>
+
+      <section class="section reveal" id="roles" aria-labelledby="roles-title">
+        <div class="section__head">
+          <p class="eyebrow">Pick your path</p>
+          <h2 class="section__title" id="roles-title">Choose your role</h2>
+          <p class="section__lede">Every guide uses the same pattern: what you see, where to go, what to do, and what happens next. Mark steps as you go and the progress bar fills up in this browser.</p>
+        </div>
+
+        <div class="role-grid">
+          <article class="role-card role-card--start" data-progress-card="start-here">
+            <span class="role-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M10 8l4 4-4 4"/><path d="M14 12H3"/></svg></span>
+            <p class="role-card__kicker">Start here</p>
+            <h3>New to HoopFlow</h3>
+            <p class="role-card__desc">Open the app, create an account, sign in, reset a password, and learn the shared workspace layout.</p>
+            <div class="role-card__meta"><span>6 steps</span><span class="sep" aria-hidden="true">·</span><span>About 5 min</span></div>
+            <div class="role-card__progress">
+              <div class="meter" role="progressbar" aria-label="Start here progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" data-progress-bar><span></span></div>
+              <span class="role-card__count"><strong data-progress-count="start-here">0</strong> of 6 steps done · <span data-progress-label>Not started</span></span>
+            </div>
+            <a class="link-arrow" href="start-here.html">Start here <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="role-card role-card--organizer" data-progress-card="organizer">
+            <span class="role-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4"/><path d="M16 6h4v2a4 4 0 0 1-4 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M9 17h6v4H9z"/></svg></span>
+            <p class="role-card__kicker">Organizer</p>
+            <h3>Matchday desk</h3>
+            <p class="role-card__desc">Create tournaments, review teams, verify payments, generate brackets and schedules, score games, and publish results.</p>
+            <div class="role-card__meta"><span>15 steps</span><span class="sep" aria-hidden="true">·</span><span>About 20 min</span></div>
+            <div class="role-card__progress">
+              <div class="meter" role="progressbar" aria-label="Organizer guide progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" data-progress-bar><span></span></div>
+              <span class="role-card__count"><strong data-progress-count="organizer">0</strong> of 15 steps done · <span data-progress-label>Not started</span></span>
+            </div>
+            <a class="link-arrow" href="organizer.html">Open the Organizer guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="role-card role-card--coach" data-progress-card="coach">
+            <span class="role-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <p class="role-card__kicker">Coach</p>
+            <h3>Coach corner</h3>
+            <p class="role-card__desc">Register a team, build the roster, submit eligibility and payment, then follow your bracket, schedule, and standings.</p>
+            <div class="role-card__meta"><span>9 steps</span><span class="sep" aria-hidden="true">·</span><span>About 15 min</span></div>
+            <div class="role-card__progress">
+              <div class="meter" role="progressbar" aria-label="Coach guide progress" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-progress-bar><span></span></div>
+              <span class="role-card__count"><strong data-progress-count="coach">0</strong> of 9 steps done · <span data-progress-label>Not started</span></span>
+            </div>
+            <a class="link-arrow" href="coach.html">Open the Coach guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="role-card role-card--fan" data-progress-card="fan">
+            <span class="role-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v3Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>
+            <p class="role-card__kicker">Fan / Parent</p>
+            <h3>Courtside pass</h3>
+            <p class="role-card__desc">Follow every game: bracket, schedule, standings, announcements, and live scores on desktop or phone.</p>
+            <div class="role-card__meta"><span>8 steps</span><span class="sep" aria-hidden="true">·</span><span>About 10 min</span></div>
+            <div class="role-card__progress">
+              <div class="meter" role="progressbar" aria-label="Fan guide progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+              <span class="role-card__count"><strong data-progress-count="fan">0</strong> of 8 steps done · <span data-progress-label>Not started</span></span>
+            </div>
+            <a class="link-arrow" href="fan.html">Open the Fan guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="notice notice--plain">
+          <p class="notice__title">How progress works</p>
+          <p>Each step has a <strong>Mark step done</strong> button. Progress is saved in this browser only (localStorage), so it stays on this device and does not change anything in HoopFlow.</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="flow" aria-labelledby="flow-title">
+        <div class="section__head">
+          <p class="eyebrow">The big picture</p>
+          <h2 class="section__title" id="flow-title">The HoopFlow matchday flow</h2>
+          <p class="section__lede">Six stages take an event from an idea to final scores. Follow them in order for a new tournament, or jump straight to the stage you need. Each card opens the step that covers it.</p>
+        </div>
+        <div class="flow">
+          <a class="flow-step" href="organizer.html#step-2">
+            <span class="flow-step__num">1</span>
+            <h3>Set up the tournament</h3>
+            <p>Choose the division, format, courts, entry fee, and payment details, then publish.</p>
+            <span class="flow-step__role">Organizer → Step 2</span>
+          </a>
+          <a class="flow-step" href="coach.html#step-3">
+            <span class="flow-step__num">2</span>
+            <h3>Register teams</h3>
+            <p>Coaches enter team details, build a roster, add eligibility and a payment reference.</p>
+            <span class="flow-step__role">Coach → Step 3</span>
+          </a>
+          <a class="flow-step" href="organizer.html#step-4">
+            <span class="flow-step__num">3</span>
+            <h3>Review teams and payments</h3>
+            <p>Approve complete submissions, verify payments, and check team profiles.</p>
+            <span class="flow-step__role">Organizer → Step 4</span>
+          </a>
+          <a class="flow-step" href="organizer.html#step-7">
+            <span class="flow-step__num">4</span>
+            <h3>Build bracket and schedule</h3>
+            <p>Generate the bracket from approved teams, then build and publish the court schedule.</p>
+            <span class="flow-step__role">Organizer → Step 7</span>
+          </a>
+          <a class="flow-step" href="organizer.html#step-10">
+            <span class="flow-step__num">5</span>
+            <h3>Score and publish results</h3>
+            <p>Record quarter scores and player stats, publish the result, and let standings update.</p>
+            <span class="flow-step__role">Organizer → Step 10</span>
+          </a>
+          <a class="flow-step" href="fan.html#step-2">
+            <span class="flow-step__num">6</span>
+            <h3>Follow every game</h3>
+            <p>Players, parents, and fans read the bracket, schedule, standings, and live scoreboard.</p>
+            <span class="flow-step__role">Fan → Step 2</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section reveal" id="demo" aria-labelledby="demo-title">
+        <div class="section__head">
+          <p class="eyebrow">About the screenshots</p>
+          <h2 class="section__title" id="demo-title">Sample data in this guide</h2>
+          <p class="section__lede">The screenshots show a training copy of HoopFlow filled with sample data. Your own events, teams, and names will differ. Sign-in details are not published here: use the account given to you by your organizer or administrator, or create a Coach or Fan account from the sign-in page.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="card">
+            <p class="eyebrow">Tournaments in the screenshots</p>
+            <ul class="bullet-list" style="margin-top: 4px;">
+              <li><strong>HoopFlow Summer Cup</strong> — active, U15 division. Bracket, schedule, and results are published.</li>
+              <li><strong>Pasig Youth Hoopfest</strong> — registration open, U17 division. A good event for trying team registration.</li>
+              <li><strong>CDO Grassroots Classic</strong> — draft, U14 division. A good event for trying the full setup wizard.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="eyebrow">What the guides cover</p>
+            <p style="color: var(--muted); font-size: 14px;">The organizer walkthrough uses the active Summer Cup (including a finished 78–70 quarterfinal and a scheduled game ready for scoring). The coach walkthrough uses an open tournament and the Vipers team. The fan walkthrough uses published results.</p>
+            <p style="margin-top: 10px;"><a class="link-arrow" href="start-here.html#step-3">How to sign in <span class="btn__arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+
+        <div class="notice notice--info">
+          <p class="notice__title">About the sample details</p>
+          <p>Names, teams, scores, dates, and payment details in the screenshots are sample placeholders. They are not sign-in details and must not be used for real payments. Do not enter real personal or payment data into a training copy.</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="permissions" aria-labelledby="permissions-title">
+        <div class="section__head">
+          <p class="eyebrow">Who can do what</p>
+          <h2 class="section__title" id="permissions-title">Roles and permissions at a glance</h2>
+          <p class="section__lede">HoopFlow currently has three sign-in roles: Organizer, Coach, and Fan. Each role lands on its own dashboard and sees a different set of actions.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <caption class="sr-only">Capabilities by role</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you want to do</th>
+                <th scope="col">Organizer</th>
+                <th scope="col">Coach</th>
+                <th scope="col">Fan / Parent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Browse tournaments, brackets, schedules, standings, and public team cards</td>
+                <td class="yes">Yes</td>
+                <td class="yes">Yes</td>
+                <td class="yes">Yes</td>
+              </tr>
+              <tr>
+                <td>Register a team and manage its roster before lock</td>
+                <td class="no">No</td>
+                <td class="yes">Own team</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Create tournaments, generate brackets, and build schedules</td>
+                <td class="yes">Yes</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Review submissions and verify payments</td>
+                <td class="yes">Yes</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Enter scores, player stats, and publish results</td>
+                <td class="yes">Yes</td>
+                <td class="no">No</td>
+                <td class="no">Read-only</td>
+              </tr>
+              <tr>
+                <td>Publish announcements</td>
+                <td class="yes">Yes</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Open the audit log</td>
+                <td class="yes">Yes</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>See eligibility documents and payment details on a team</td>
+                <td class="yes">Yes</td>
+                <td class="yes">Own team</td>
+                <td class="no">Public profile only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice notice--tip">
+          <p class="notice__title">Where is the scorekeeper?</p>
+          <p>In this build, scorekeeping lives inside the organizer workspace. Signed-in organizers get <strong>Game scoring</strong> and <strong>Scorekeeper mode</strong> from any game in Game stats. There is no separate scorekeeper login. Fans see the same games in a read-only fan view on the public pages.</p>
+        </div>
+      </section>
+
+      <section class="section reveal" id="troubleshooting" aria-labelledby="trouble-title">
+        <div class="section__head">
+          <p class="eyebrow">Quick fixes</p>
+          <h2 class="section__title" id="trouble-title">Troubleshooting and FAQ</h2>
+          <p class="section__lede">The questions new users ask most. Open a question to see the fix and the step that explains it in detail.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>I can't find an Organizer option when I create an account.</summary>
+            <div class="faq-item__body">
+              <p>Self-registration only offers <strong>Coach</strong> and <strong>Fan</strong>. Organizer accounts are created for you by HoopFlow or your tournament administrator. If you are organizer staff, use the account given to you. See <a href="start-here.html#step-2">Create your account</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Where is the Register team button?</summary>
+            <div class="faq-item__body">
+              <p>You need to be signed in as a coach and have a tournament that is open for registration. Open <strong>Tournaments</strong> and choose an event marked <strong>Registration open</strong> (Pasig Youth Hoopfest in the sample data), or open <strong>Teams</strong> and use <strong>Register team</strong>. A coach can register one team per tournament. See <a href="coach.html#step-2">Find an open tournament</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>My roster is locked. Can I still change a player?</summary>
+            <div class="faq-item__body">
+              <p>When the organizer approves your registration, the roster and seeds lock. You can still view the roster, update your payment reference, read organizer feedback, and open the public team profile. For a roster correction, ask the organizer. See <a href="coach.html#step-7">Track and update your team</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why can't I type a score on a game?</summary>
+            <div class="faq-item__body">
+              <p>Fans always see a read-only view. Coaches do not score games. Sign in as an organizer to open <strong>In-game scoring</strong> or <strong>Scorekeeper mode</strong>. A scheduled game also has a quick <strong>Enter final score</strong> panel, and a published game can be fixed with <strong>Correct score</strong> (a reason is required). See <a href="organizer.html#step-10">Enter scores and player stats</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why won't the bracket generate?</summary>
+            <div class="faq-item__body">
+              <p>The bracket needs at least two approved teams. Approve teams in <strong>Submissions</strong> first. Generating the bracket locks seeds; before any game is played you can still use <strong>Regenerate bracket</strong> or <strong>Edit slots</strong>. A round-robin tournament uses <strong>Generate playoffs</strong> instead. See <a href="organizer.html#step-7">Generate and read the bracket</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>The schedule buttons are unavailable.</summary>
+            <div class="faq-item__body">
+              <p>The schedule is built from the bracket, so generate the bracket first. Then open <strong>Schedule</strong>, use <strong>Build schedule preview</strong>, clear any conflicts, and choose <strong>Publish schedule</strong>. See <a href="organizer.html#step-8">Build and read the court schedule</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>An announcement exists, but I can't see it in my feed.</summary>
+            <div class="faq-item__body">
+              <p>Announcements are filtered by audience. Fans only see notices sent to <strong>Everyone</strong>; coaches also see <strong>Coaches</strong> notices. Drafts stay hidden until someone publishes them. Pinned notices appear first in the feed and on dashboards. See <a href="organizer.html#step-11">Publish announcements</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why do the screenshots not match my data?</summary>
+            <div class="faq-item__body">
+              <p>The screenshots show a training copy with sample data. Your event names, teams, scores, and dates will differ, but the labels, buttons, and layout are the same. Sign-in details are not listed in this guide; use the account given to you, or create a Coach or Fan account. See <a href="#demo">Sample data in this guide</a>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="notice notice--plain">
+          <p class="notice__title">Still exploring?</p>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd> on a Mac) to search every step, or press <kbd>/</kbd> from anywhere on this site. You can switch between light and dark themes with the sun and moon button in the top bar.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/tutorial-data.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
+</body>
+</html>

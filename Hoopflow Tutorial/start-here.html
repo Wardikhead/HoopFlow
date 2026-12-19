@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in &amp; accounts — HoopFlow Tutorial</title>
+  <meta name="description" content="Open HoopFlow, create an account, sign in, reset a password, and learn the workspace layout step by step.">
+  <meta name="theme-color" content="#f2f0ea">
+  <link rel="icon" type="image/png" href="assets/brand/hoopflow-icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tutorial.css">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('hf-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body data-page="start-here">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="read-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  <div class="scrim" data-scrim hidden></div>
+  <aside class="rail" id="rail" data-rail aria-label="Tutorial navigation"></aside>
+  <header class="topbar" data-topbar></header>
+
+  <main id="main" class="doc-main" tabindex="-1">
+    <div class="wrap">
+
+      <section class="hero hero--guide" aria-labelledby="hero-title">
+        <svg class="hero__court" viewBox="0 0 640 480" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.3">
+            <rect x="70" y="50" width="500" height="380" rx="6"/>
+            <path d="M70 240h500M320 50v380"/>
+            <circle cx="320" cy="240" r="58"/>
+            <path d="M70 150h88v180H70M570 150h-88v180h88"/>
+          </g>
+          <path class="hero__play" d="M120 390c64-112 148-166 230-146 58 14 86 72 152 44" stroke="var(--brand-orange)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9"/>
+        </svg>
+        <span class="hero__ball" aria-hidden="true"></span>
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--on-dark"><span class="ping"></span> Start here · 6 steps</p>
+          <h1 id="hero-title">Sign in &amp; accounts</h1>
+          <p class="hero__lede">New to HoopFlow? Start with the front door: open the app, create your account, sign in, recover a password, and learn the layout that every role shares. <strong>About 5 minutes.</strong></p>
+          <div class="hero__meta">
+            <span class="meta-chip">6 steps</span>
+            <span class="meta-chip">About 5 minutes</span>
+            <span class="meta-chip">No install needed</span>
+          </div>
+          <div class="hero-progress" data-guide-progress>
+            <div class="hero-progress__top"><span>Your progress in this guide</span><strong><span data-guide-done>0</span> / <span data-guide-total>6</span> steps</strong></div>
+            <span class="meter meter--on-dark" role="progressbar" aria-label="Start here guide progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span data-guide-fill></span></span>
+          </div>
+        </div>
+      </section>
+
+      <div data-step-rail></div>
+
+      <section class="steps" aria-label="Start here steps">
+
+        <article class="step reveal" id="step-1" data-step="step-1">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">1</span>
+            <div>
+              <p class="step__meta">Start here · Step 1</p>
+              <h2 class="step__title">Open HoopFlow</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">HoopFlow is a web app, so there is nothing to install. Open your organization's HoopFlow address in a modern browser (Chrome, Edge, Firefox, or Safari). It works on a laptop, tablet, or phone.</p>
+            <ol class="do-list">
+              <li><strong>Open the HoopFlow address</strong> in your browser. If you run the app locally, use the local address from your setup instructions.</li>
+              <li><strong>Start from the public home page.</strong> Signed-out visitors can already browse tournaments, brackets, schedules, standings, announcements, and the live scoreboard.</li>
+              <li><strong>Choose Sign in or Create account</strong> when you are ready to do something that needs an account, such as registering a team or running a tournament.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Public landing page: sign in or create an account to enter your role dashboard.">
+                <img src="assets/screens/00-landing.png" alt="HoopFlow public landing page with the HoopFlow wordmark, sign-in and create-account links, and an overview of the tournament workspace." width="1440" height="900" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Public home page.</strong> Sign in, create an account, or jump straight to the live scoreboard.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Game-day shortcut</p>
+              <p>The live scoreboard is public and needs no login. Its address is <code>/live/</code> followed by the tournament slug, for example <code>/live/hoopflow-summer-cup</code>. Share it with parents and players.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-1" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-2" data-step="step-2">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">2</span>
+            <div>
+              <p class="step__meta">Start here · Step 2</p>
+              <h2 class="step__title">Create your account</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">New coaches and fans can sign up themselves. Self-registration creates a <strong>Coach</strong> or <strong>Fan</strong> account; organizer accounts are created for tournament staff.</p>
+            <ol class="do-list">
+              <li><strong>Open the Create account form.</strong> From the home page choose <strong>Create account</strong>, or use the link on the sign-in page.</li>
+              <li><strong>Fill in your details:</strong> full name, email address, and password. Choose the <strong>Coach</strong> or <strong>Fan</strong> role if the form asks for it.</li>
+              <li><strong>Submit the form.</strong> HoopFlow signs you in and opens the dashboard for your new role: the <strong>Coach corner</strong> or your <strong>Courtside pass</strong>.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Create account form with name, email, password, and role details.">
+                <img src="assets/screens/02-create-account.png" alt="HoopFlow create account page with the form fields for a new user." width="1440" height="900" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Create account.</strong> A clean form for your name, email, password, and role.</figcaption>
+            </figure>
+            <div class="notice notice--info">
+              <p class="notice__title">Organizers are provisioned</p>
+              <p>You will not see an Organizer choice on the sign-up form. Organizer accounts are created for tournament staff. If you are organizer staff, use the account given to you by HoopFlow or your administrator.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-2" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-3" data-step="step-3">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">3</span>
+            <div>
+              <p class="step__meta">Start here · Step 3</p>
+              <h2 class="step__title">Sign in</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Signing in takes you to the dashboard that matches your role. The sign-in page stays the same for everyone.</p>
+            <ol class="do-list">
+              <li><strong>Choose Sign in</strong> from the public home page. If someone else is signed in, open the account menu and choose <strong>Log out</strong> first.</li>
+              <li><strong>Enter your email address and password,</strong> then submit the form.</li>
+              <li><strong>Check where you landed:</strong> Organizer opens the <strong>Matchday desk</strong> ("Run the tournament"), Coach opens the <strong>Coach corner</strong>, and Fan opens the <strong>Courtside pass</strong>.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Sign in page with email and password fields and a Forgot password link.">
+                <img src="assets/screens/01-sign-in.png" alt="HoopFlow sign-in page with email and password fields, a remember option, and a Forgot password link." width="1440" height="900" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Sign in.</strong> One form for every role; HoopFlow sends you to the right dashboard.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">First time signing in?</p>
+              <p>Use the account given to you by your organizer or administrator. If you are a coach or fan and do not have an account yet, <a href="#step-2">create one first</a>. This guide does not list sign-in details.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-3" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-4" data-step="step-4">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">4</span>
+            <div>
+              <p class="step__meta">Start here · Step 4</p>
+              <h2 class="step__title">Reset a forgotten password</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">If you cannot remember your password, ask HoopFlow for a reset link. You do not need to create a new account.</p>
+            <ol class="do-list">
+              <li><strong>Choose Forgot password?</strong> on the sign-in page.</li>
+              <li><strong>Enter the email address on your account</strong> and submit the form. HoopFlow sends a password reset link to that address.</li>
+              <li><strong>Open the email on the same device,</strong> follow the link, set a new password, and sign in with it.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Forgot password page: enter your email to request a reset link.">
+                <img src="assets/screens/03-forgot-password.png" alt="HoopFlow forgot password page with an email address field and a button to send the reset link." width="1440" height="900" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>Forgot password.</strong> Enter your email and HoopFlow sends a secure reset link.</figcaption>
+            </figure>
+            <div class="notice notice--warning">
+              <p class="notice__title">No email in your inbox?</p>
+              <p>A reset link can only arrive if the deployment is set up to send mail. Local or training copies often are not. Check your spam folder first; if nothing arrives, ask your organizer or administrator to reset the password for you.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-4" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-5" data-step="step-5">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">5</span>
+            <div>
+              <p class="step__meta">Start here · Step 5</p>
+              <h2 class="step__title">Find your way around</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">Every HoopFlow screen after sign-in shares the same frame: a dark navigation rail on the left, a thin top bar, and the workspace in the middle. The organizer view below has the most links; your role decides what appears.</p>
+            <ol class="do-list">
+              <li><strong>Use the left rail to move between workspaces.</strong> Organizers see the tournament tools, coaches see team and registration links, and fans see the public pages. On smaller screens, open the rail with the menu button in the top bar.</li>
+              <li><strong>Use the top bar for quick tools:</strong> the theme toggle (sun and moon) and the announcements bell. Open the account menu at the bottom of the rail for Profile and Log out.</li>
+              <li><strong>Read the dashboard first.</strong> Summary tiles sit across the top, role shortcuts fill the main area, and "next actions" tell you what needs attention.</li>
+              <li><strong>On a phone, use the bottom bar:</strong> Home, Bracket, Schedule, Standings, and More. The More sheet holds the remaining links.</li>
+            </ol>
+            <figure class="shot">
+              <button type="button" class="shot__btn" data-zoom data-caption="Organizer Matchday desk: dark navigation rail, top bar, hero banner, four KPI tiles, and next actions.">
+                <img src="assets/screens/10-organizer-dashboard.png" alt="Organizer Matchday desk with the dark HoopFlow navigation rail on the left, a top bar, a hero banner, summary tiles, and next action links." width="1440" height="1000" loading="lazy">
+                <span class="shot__hint">Click to enlarge</span>
+              </button>
+              <figcaption><strong>The shared frame.</strong> Navigation rail on the left, top bar above, and the workspace below the hero banner.</figcaption>
+            </figure>
+            <div class="notice notice--tip">
+              <p class="notice__title">Make it yours</p>
+              <p>The sun and moon button switches between light and dark themes, and HoopFlow remembers your choice. On a phone, the bottom navigation and the More sheet keep every page within thumb reach. See <a href="fan.html#step-7">Use HoopFlow on your phone</a> for pictures.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-5" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+        <article class="step reveal" id="step-6" data-step="step-6">
+          <div class="step__head">
+            <span class="step__num" aria-hidden="true">6</span>
+            <div>
+              <p class="step__meta">Start here · Step 6</p>
+              <h2 class="step__title">Choose your role guide</h2>
+            </div>
+          </div>
+          <div class="step__body">
+            <p class="step__lead">You can sign in and move around. Now open the guide for your role. Each guide follows the same shape: what you see, where to go, what to do, and what to check next.</p>
+            <div class="how-grid" style="margin-top: 16px;">
+              <div class="how-card">
+                <span class="how-card__num" aria-hidden="true">O</span>
+                <h3>Organizer</h3>
+                <p>Create tournaments, review teams, verify payments, build the bracket and schedule, score games, and publish results.</p>
+                <p style="margin-top: 12px;"><a class="link-arrow" href="organizer.html">Open the Organizer guide <span class="btn__arrow" aria-hidden="true">→</span></a></p>
+              </div>
+              <div class="how-card">
+                <span class="how-card__num" aria-hidden="true">C</span>
+                <h3>Coach</h3>
+                <p>Register a team, build the roster, submit eligibility and payment, then track your team, bracket, and schedule.</p>
+                <p style="margin-top: 12px;"><a class="link-arrow" href="coach.html">Open the Coach guide <span class="btn__arrow" aria-hidden="true">→</span></a></p>
+              </div>
+              <div class="how-card">
+                <span class="how-card__num" aria-hidden="true">F</span>
+                <h3>Fan / Parent</h3>
+                <p>Follow the bracket, schedule, standings, announcements, and live scores from any screen.</p>
+                <p style="margin-top: 12px;"><a class="link-arrow" href="fan.html">Open the Fan guide <span class="btn__arrow" aria-hidden="true">→</span></a></p>
+              </div>
+            </div>
+            <div class="shot-grid" style="margin-top: 18px;">
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Coach corner: the coach dashboard with team tiles, shortcuts, and upcoming games.">
+                  <img src="assets/screens/30-coach-dashboard.png" alt="Coach corner dashboard with a welcome banner, team summary tiles, and coach shortcuts." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Coach corner.</strong> The coach's home base for teams and registration.</figcaption>
+              </figure>
+              <figure class="shot">
+                <button type="button" class="shot__btn" data-zoom data-caption="Courtside pass: the fan dashboard with shortcuts to bracket, schedule, standings, and announcements.">
+                  <img src="assets/screens/40-fan-dashboard.png" alt="Courtside pass fan dashboard with a welcome banner, shortcut tiles, and latest announcements." width="1440" height="1000" loading="lazy">
+                  <span class="shot__hint">Click to enlarge</span>
+                </button>
+                <figcaption><strong>Courtside pass.</strong> The fan and parent home base for following games.</figcaption>
+              </figure>
+            </div>
+            <div class="notice notice--tip">
+              <p class="notice__title">Make the guide yours</p>
+              <p>Use <strong>Mark step done</strong> at the bottom of each step. Your progress is saved in this browser and shows on the home page and in the side rail. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search every step at any time.</p>
+            </div>
+          </div>
+          <div class="step__foot">
+            <span class="step__hint">Finished this step? Mark it to fill your progress bar.</span>
+            <button class="done-btn" type="button" data-done="step-6" aria-pressed="false"><span class="done-btn__box" aria-hidden="true"></span><span data-done-label>Mark step done</span></button>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="checklist reveal" aria-labelledby="next-title">
+        <p class="eyebrow">You're in</p>
+        <h2 id="next-title">Pick your role guide next</h2>
+        <p>With your account ready, follow the guide that matches what you do on game day. You can switch guides at any time from the side rail.</p>
+        <div class="btn-row" style="margin-top: 16px;">
+          <a class="btn btn--primary" href="organizer.html">Organizer guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="coach.html">Coach guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="fan.html">Fan guide <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="index.html#demo">Sample data notes</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/tutorial-data.js" defer></script>
+  <script src="assets/js/tutorial.js" defer></script>
+</body>
+</html>
