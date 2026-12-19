@@ -1055,6 +1055,15 @@
     html.classList.remove('reveal-ready');
 
     if (mainEl) {
+      /* Start the enter animation before the swap so the new content is never painted fully visible first. */
+      if (!REDUCED.matches) {
+        mainEl.classList.remove('is-entering');
+        window.clearTimeout(enterTimer);
+        mainEl.classList.add('is-entering');
+        enterTimer = window.setTimeout(function () {
+          if (mainEl) mainEl.classList.remove('is-entering');
+        }, 280);
+      }
       mainEl.innerHTML = data.mainHtml;
       injectStepRail();
     }
@@ -1092,18 +1101,6 @@
 
     setupReveal();
     updateScrollProgress();
-
-    if (mainEl && !REDUCED.matches) {
-      mainEl.classList.remove('is-entering');
-      window.clearTimeout(enterTimer);
-      window.requestAnimationFrame(function () {
-        if (!mainEl) return;
-        mainEl.classList.add('is-entering');
-        enterTimer = window.setTimeout(function () {
-          if (mainEl) mainEl.classList.remove('is-entering');
-        }, 280);
-      });
-    }
 
     if (routeStatusEl) {
       routeStatusEl.textContent = (CURRENT.id === 'home' ? 'Overview' : (CURRENT.nav || CURRENT.title)) + ' loaded';
