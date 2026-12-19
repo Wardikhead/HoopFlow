@@ -171,6 +171,28 @@ kbd {
   box-shadow: 0 0 10px color-mix(in srgb, var(--brand-orange) 55%, transparent);
 }
 
+/* AJAX navigation progress bar */
+.ajax-progress {
+  position: fixed; inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 130;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.ajax-progress span {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: var(--pill);
+  background: linear-gradient(90deg, transparent, var(--brand-orange), var(--gold), transparent);
+  transform: translateX(-110%);
+}
+html.is-navigating .ajax-progress { opacity: 1; }
+html.is-navigating .ajax-progress span { animation: ajaxSweep 0.9s var(--ease-out) infinite; }
+html.is-navigating .doc-main .wrap { opacity: 0.72; transition: opacity 0.14s ease; }
+.doc-main.is-entering .wrap { animation: ajaxEnter 0.24s var(--ease-out) both; }
+
 .scrim {
   position: fixed; inset: 0;
   z-index: 45;
@@ -1039,6 +1061,8 @@ dialog::backdrop { background: rgba(5, 9, 16, 0.68); backdrop-filter: blur(4px);
 @keyframes dialogIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes targetPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-orange) 55%, transparent), var(--shadow); } 100% { box-shadow: 0 0 0 14px transparent, var(--shadow); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ajaxSweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+@keyframes ajaxEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .js.reveal-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out); }
 .js.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
@@ -1053,6 +1077,7 @@ dialog::backdrop { background: rgba(5, 9, 16, 0.68); backdrop-filter: blur(4px);
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js.reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
+  .doc-main.is-entering .wrap { animation: none !important; }
 }
 
 /* ============================================================
@@ -1168,7 +1193,7 @@ dialog::backdrop { background: rgba(5, 9, 16, 0.68); backdrop-filter: blur(4px);
   .checklist h2 { font-size: 1.35rem; }
 }
 @media print {
-  .rail, .topbar, .read-progress, .scrim, .step-rail, .doc-footer, .done-btn, .shot__hint, .skip-link, .doc-toast, dialog { display: none !important; }
+  .rail, .topbar, .read-progress, .ajax-progress, .scrim, .step-rail, .doc-footer, .done-btn, .shot__hint, .skip-link, .doc-toast, dialog { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   .doc-main, .doc-footer { margin-left: 0 !important; padding-top: 0 !important; }
   .wrap { max-width: none; padding: 0; }
